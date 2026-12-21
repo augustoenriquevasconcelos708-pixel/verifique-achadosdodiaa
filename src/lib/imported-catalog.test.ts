@@ -41,7 +41,7 @@ describe("catálogo importado", () => {
     assert.equal(imported.bonusText, "");
   });
   it("mostra a loja oficial mesmo quando o anúncio importado traz outra loja", () => {
-    assert.equal(toImportedProduct({ ...row, store_name: "Rep Store Brasil" }, baseProduct).store.name, "Achadinhos da Thay");
-    assert.equal(toImportedProduct(row, baseProduct).store.name, "Achadinhos da Thay");
+    assert.equal(toImportedProduct({ ...row, store_name: "Rep Store Brasil" }, baseProduct).store.name, "Achadinhos do Dia");
+    assert.equal(toImportedProduct(row, baseProduct).store.name, "Achadinhos do Dia");
   });
 });

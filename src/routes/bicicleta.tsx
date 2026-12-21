@@ -16,12 +16,12 @@ export const Route = createFileRoute("/bicicleta")({
     const title = bicycle?.title ?? "Bicicleta Spinning Ergométrica";
     return {
       meta: [
-        { title: `${title} — Achadinhos da Thay` },
+        { title: `${title} — Achadinhos do Dia` },
         {
           name: "description",
           content: `${title}. Frete grátis, devolução gratuita em 30 dias e pagamento 100% seguro.`,
         },
-        { property: "og:title", content: `${title} — Achadinhos da Thay` },
+        { property: "og:title", content: `${title} — Achadinhos do Dia` },
         {
           property: "og:description",
           content: "Frete grátis, devolução gratuita em 30 dias e pagamento 100% seguro.",

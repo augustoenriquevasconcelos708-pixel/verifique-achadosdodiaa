@@ -10,8 +10,8 @@ describe("Cooktop da referência", () => {
     assert.equal(product.reviewsTotal, 8);
     assert.equal(product.ratingCount, product.reviews.length);
   });
-  it("aparece como Achadinhos da Thay", () => {
-    assert.equal(product.store.name, "Achadinhos da Thay");
+  it("aparece como Achadinhos do Dia", () => {
+    assert.equal(product.store.name, "Achadinhos do Dia");
     assert.equal(product.store.name.includes("Enxoval"), false);
   });
 

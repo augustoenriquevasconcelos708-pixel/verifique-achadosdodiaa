@@ -26,3 +26,5 @@
 - [x] Publicar e validar a loja em https://verifique-oferta-club.lovable.app.
 - [ ] Atualizar os webhooks de pagamento quando as configurações dos provedores estiverem disponíveis.
 - [ ] Aguardar os arquivos de dados e usuários antigos, caso o lojista queira trazê-los para o novo projeto.
+
+- [x] Atualizar a marca para Achadinhos do Dia e substituir as logos pela imagem enviada sem borda preta; vitrine, produto e carrinho conferidos, com 31 testes passando.

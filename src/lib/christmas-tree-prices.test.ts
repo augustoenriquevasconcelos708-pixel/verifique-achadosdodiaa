@@ -36,7 +36,7 @@ const row = importedProductFixture({
   category: "Casa e decoração",
   description: "Árvore de Natal artificial.",
   specs: [],
-  store_name: "Achadinhos da Thay",
+  store_name: "Achadinhos do Dia",
   differentials: [],
   warranty: [],
   created_at: "2026-11-27T00:00:00Z",

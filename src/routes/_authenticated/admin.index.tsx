@@ -17,9 +17,9 @@ import { PaymentReceiptLink } from "@/components/admin/PaymentReceiptLink";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   head: () => ({ meta: [
-    { title: "Visão geral das vendas | Achadinhos da Thay" },
-    { name: "description", content: "Resumo de visitantes, conversão, campanhas e pagamentos da Achadinhos da Thay." },
-    { property: "og:title", content: "Visão geral das vendas | Achadinhos da Thay" },
+    { title: "Visão geral das vendas | Achadinhos do Dia" },
+    { name: "description", content: "Resumo de visitantes, conversão, campanhas e pagamentos da Achadinhos do Dia." },
+    { property: "og:title", content: "Visão geral das vendas | Achadinhos do Dia" },
     { property: "og:description", content: "Acompanhe o funil e os pagamentos da loja por período." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

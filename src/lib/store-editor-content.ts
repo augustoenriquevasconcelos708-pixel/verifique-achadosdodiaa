@@ -1,6 +1,5 @@
 import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import { products as catalogProducts, type Product } from "@/data/products";
-import logoAsset from "@/assets/achadinhos-da-thay-logo.png.asset.json";
 import bannerAsset from "@/assets/cartinha.png";
 
 export interface EditorBanner { id: string; title: string; imageUrl: string; link: string }
@@ -121,7 +120,7 @@ export function createDefaultStoreContent(): StoreContent {
     schemaVersion: 1,
     store: {
       name: first?.store.name ?? OFFICIAL_STORE_NAME,
-      logoUrl: logoAsset.url,
+      logoUrl: "/media/achadinhos-do-dia/logo.png",
       coverUrl: first?.images[0] ?? "",
       topNotice: "Devoluções gratuitas · Frete grátis",
       institutionalText: "Encontre seus próximos achadinhos",
@@ -157,7 +156,7 @@ export function createDefaultStoreContent(): StoreContent {
       itemLayout: "comfortable",
     },
     checkout: {
-      logoUrl: logoAsset.url,
+      logoUrl: "/media/achadinhos-do-dia/logo.png",
       title: "Resumo do pedido",
       subtitle: "Confira seus dados antes de pagar",
       bannerUrl: "",

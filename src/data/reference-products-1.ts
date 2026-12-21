@@ -160,7 +160,7 @@ export const referenceProductsPart1: Product[] = [
       }
     ],
     "store": {
-      "name": "Achadinhos da Thay",
+      "name": "Achadinhos do Dia",
       "storeReviews": "",
       "soldCount": "8829",
       "responseRate": "94%",
@@ -307,7 +307,7 @@ export const referenceProductsPart1: Product[] = [
       }
     ],
     "store": {
-      "name": "Achadinhos da Thay",
+      "name": "Achadinhos do Dia",
       "storeReviews": "",
       "soldCount": "8829",
       "responseRate": "94%",

@@ -81,9 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
       },
-      { title: "Achadinhos da Thay" },
+      { title: "Achadinhos do Dia" },
       { name: "description", content: "Ofertas com frete grátis, devoluções gratuitas e pagamento seguro." },
-      { property: "og:title", content: "Achadinhos da Thay" },
+      { property: "og:title", content: "Achadinhos do Dia" },
       { property: "og:description", content: "Ofertas com frete grátis, devoluções gratuitas e pagamento seguro." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

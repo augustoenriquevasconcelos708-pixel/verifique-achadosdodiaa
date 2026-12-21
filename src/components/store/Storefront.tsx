@@ -130,7 +130,7 @@ export function Storefront() {
           <div className="relative z-4 rounded-2xl bg-card px-3.5 pb-3 pt-3.5 shadow-lg">
             <div className="flex items-center justify-between gap-3 px-0.5 pb-2.5">
               <div className="flex min-w-0 flex-1 items-center gap-3">
-                <StoreLogo className="h-[52px] w-[52px] border border-border bg-background" />
+                <StoreLogo className="h-[52px] w-[52px]" />
                 <div className="flex min-w-0 flex-col items-start gap-[3px]">
                   <p className="flex max-w-full items-center gap-1 text-[15px] font-bold leading-tight">
                     <span className="line-clamp-2 min-w-0" data-editor-field="store-name" data-editor-label="nome da loja">{product.store.name}</span>

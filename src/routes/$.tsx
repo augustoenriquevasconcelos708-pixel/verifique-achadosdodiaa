@@ -16,13 +16,13 @@ const product = getProduct(STORE_ENTRY_PRODUCT_ID) ?? legacyProduct;
 export const Route = createFileRoute("/$")({
   head: () => ({
     meta: [
-      { title: `${product.title} — Achadinhos da Thay` },
+      { title: `${product.title} — Achadinhos do Dia` },
       {
         name: "description",
         content: `${product.title}. Frete grátis, devoluções gratuitas em 30 dias e pagamento 100% seguro.`,
       },
       { name: "robots", content: "noindex, follow" },
-      { property: "og:title", content: `${product.title} — Achadinhos da Thay` },
+      { property: "og:title", content: `${product.title} — Achadinhos do Dia` },
       {
         property: "og:description",
         content: "Frete grátis, devoluções gratuitas em 30 dias e pagamento 100% seguro.",

@@ -7,9 +7,9 @@ import { readTrackingRecoveryOrders } from "@/lib/last-order";
 
 export const Route = createFileRoute("/privacidade")({
   head: () => ({ meta: [
-    { title: "Privacidade — Achadinhos da Thay" },
-    { name: "description", content: "Uso dos dados de pedidos e escolhas de medição de anúncios da Achadinhos da Thay." },
-    { property: "og:title", content: "Privacidade — Achadinhos da Thay" },
+    { title: "Privacidade — Achadinhos do Dia" },
+    { name: "description", content: "Uso dos dados de pedidos e escolhas de medição de anúncios da Achadinhos do Dia." },
+    { property: "og:title", content: "Privacidade — Achadinhos do Dia" },
     { property: "og:description", content: "Dados dos pedidos, publicidade e suas escolhas de privacidade." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

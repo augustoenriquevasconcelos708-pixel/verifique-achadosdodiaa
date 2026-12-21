@@ -15,9 +15,9 @@ import { TrackingPlatformPanel } from "@/components/admin/TrackingPlatformPanel"
 
 export const Route = createFileRoute("/_authenticated/admin/emails")({
   head: () => ({ meta: [
-    { title: "E-mails e rastreio | Achadinhos da Thay" },
+    { title: "E-mails e rastreio | Achadinhos do Dia" },
     { name: "description", content: "Mensagens automáticas, fila de envios e rastreio dos pedidos da loja." },
-    { property: "og:title", content: "E-mails e rastreio | Achadinhos da Thay" },
+    { property: "og:title", content: "E-mails e rastreio | Achadinhos do Dia" },
     { property: "og:description", content: "Gerencie mensagens automáticas e rastreio dos pedidos." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
