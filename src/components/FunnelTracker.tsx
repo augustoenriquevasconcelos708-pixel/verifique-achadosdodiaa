@@ -29,7 +29,7 @@ export function FunnelTracker() {
       script.id = "vantra-funnel-tracker";
       script.async = true;
       script.src = "https://vantratrack.com/tracker.js";
-      script.dataset["project"] = "vp_40fb8622c7c84598bb931dbd4f31cc246d0788ee";
+      script.dataset["project"] = "vp_c807ab5d80dc4996839753c96f3966dc609320b2";
       document.head.appendChild(script);
       loaded = true;
     };
