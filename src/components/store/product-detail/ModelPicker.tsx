@@ -27,7 +27,7 @@ export function ModelPicker({ model }: { model: Model }) {
               onClick={() => selectColor(index)}
               className={`flex min-w-0 flex-col items-center gap-1 rounded-lg border p-2 text-center ${active ? "border-2 border-brand bg-brand/5" : "border-border"}`}
             >
-              <img src={option.image} alt="" loading="lazy" decoding="async" className="h-12 w-full rounded bg-background object-contain" />
+              <img src={option.image} alt="" loading="lazy" decoding="async" className="h-12 w-full rounded bg-photo object-contain" />
               <span className={`text-[13px] font-bold leading-tight ${active ? "text-brand" : ""}`}>{size}</span>
               {code && <span className="text-[11px] leading-tight text-muted-foreground">{code}</span>}
               <span className="text-[12px] font-semibold leading-tight">{currency(option.price ?? product.price)}</span>

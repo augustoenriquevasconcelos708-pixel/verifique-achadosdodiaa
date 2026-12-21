@@ -90,7 +90,7 @@ function AdminImportar() {
             <ul className="mt-3 space-y-2">
               {list.data!.map((p) => (
                 <li key={p.id} className="admin-card flex items-center gap-3 p-3">
-                  {p.image ? <img src={p.image} alt="" className="size-12 rounded-md object-cover" referrerPolicy="no-referrer" /> : <div className="size-12 rounded-md bg-muted" />}
+                  {p.image ? <img src={p.image} alt="" className="product-photo size-12 rounded-md border border-border p-0.5" referrerPolicy="no-referrer" /> : <div className="size-12 rounded-md bg-muted" />}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[14px] font-bold">{p.title}</p>
                     <p className="text-[11px] text-muted-foreground">R$ {p.price.toFixed(2).replace(".", ",")} · {p.id}</p>
