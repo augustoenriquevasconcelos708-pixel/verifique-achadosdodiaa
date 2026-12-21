@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "GitHub repository guilermemarques610-lab/verifiqueofertashop",
+    "outcome": "import",
+    "status": "verified",
+    "next_action": "None: build, lint and 396 tests pass; storefront, product, cart, checkout and admin redirect checked in the browser"
+  },
+  {
+    "capability": "schema",
+    "source": "Five original Drizzle SQL migrations",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None: original migrations and recovery migration applied to Lovable Cloud; store configuration rows verified"
+  },
+  {
+    "capability": "records",
+    "source": "No application-record export supplied",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request CSV or JSON exports of the existing application tables; the new database currently has no products or orders"
+  },
+  {
+    "capability": "auth identities",
+    "source": "Email/password authentication; no user export supplied",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Request users with original IDs and email addresses; existing passwords and sessions cannot be imported from this repository"
+  },
+  {
+    "capability": "authorization",
+    "source": "user_roles, has_role and authenticated admin routes",
+    "outcome": "preserve",
+    "status": "partial",
+    "next_action": "Role schema and verified-email admin trigger are configured; admin redirect checked, but a real confirmed admin sign-in still needs verification"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "18 bundled media files and 1,097 Lovable asset pointers",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Request a ZIP of original photos and videos or access to the old project; old asset storage and reference storefront are unavailable"
+  },
+  {
+    "capability": "external providers",
+    "source": "Payment gateways, order tracking, transactional email, AI and analytics",
+    "outcome": "preserve",
+    "status": "partial",
+    "next_action": "Provider code and tests imported; live behavior needs old provider settings and secure credentials"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Payment webhooks, email callbacks, retry jobs and clone-import route",
+    "outcome": "preserve",
+    "status": "partial",
+    "next_action": "Routes are imported; verify external callers after provider configuration"
+  },
+  {
+    "capability": "callbacks",
+    "source": "Authentication and email callback URLs",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Verify new authentication callbacks and update provider URLs after publishing"
+  },
+  {
+    "capability": "webhooks",
+    "source": "Speedpag, Paradise, PantherPay, Lulapay, Korvex, Kirvus, IronPay, Hidefy and Freepay",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Update provider destinations to the new published URL after provider settings are available"
+  },
+  {
+    "capability": "schedules",
+    "source": "Email, tracking-delivery, Vantra-retry and Stone-Pix-audit jobs",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Confirm source timing and configure managed jobs"
+  },
+  {
+    "capability": "secrets",
+    "source": "Source environment excluded; provider credentials are not present in the repository",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Use only secure project secrets for retained provider credentials"
+  },
+  {
+    "capability": "cutover",
+    "source": "GitHub import into a new Lovable project",
+    "outcome": "publish",
+    "status": "verified",
+    "next_action": "Published and verified at https://verifique-oferta-club.lovable.app; update external callback and webhook destinations when providers are configured"
+  },
+  {
+    "capability": "verification",
+    "source": "Build, lint, 396 tests and browser flows",
+    "outcome": "verify",
+    "status": "partial",
+    "next_action": "Build, tests and purchase flow verified in preview and production; original media, records, users, provider integrations and schedules remain unverified"
+  }
+]

@@ -1,0 +1,28 @@
+# Roadmap
+
+- [ ] Espelhamento: página em poucos arquivos e recuperação de fotos pela loja oficial prontas e conferidas localmente; falta publicar e repetir o teste no link real (lord.nutrionlife.online), que bloqueou o teste com erro 1015 da Cloudflare do próprio domínio.
+
+- [ ] Kit 3 calças jeans wide leg: preço total R$ 59,90 e tabela 36–54 recebidos e salvos; anúncio MLB4643354827 bloqueado por verificação de segurança. Aguarda fotos das calças e opções de cores para ativar no catálogo e conferir a compra.
+
+- [x] Assistente das TVs: respostas técnicas via AI Gateway, conversa única, histórico privado e aviso sem contato quando faltar informação; três modelos, recarga e isolamento entre visitantes conferidos no navegador.
+
+- [x] Ativar Hidefy com chaves protegidas: conexão real aprovada, seleção confirmada no painel com conta temporária e webhook da loja atual salvo; acesso temporário removido.
+
+- [x] Salvar VANTRA_WEBHOOK_URL em segredo e conferir a rotina de reenvio: chamada sem autorização retorna 401 e autorizada retorna 200.
+- [ ] Vantra: publicar para disponibilizar o segredo em produção e confirmar um Pix real recebido.
+- [ ] Vantra: reenvio agendado aguarda mecanismo que acorde com a fila e pare após esvaziar; as ferramentas atuais de agendamento HTTP não permitem esse ciclo automático sem verificação permanente.
+
+- [x] Retirar o escorredor de louças e o grixay Cardio Beam; vitrine, busca e recomendações conferidas no navegador, com 44 testes passando.
+
+- [x] Importar e conferir 14 avaliações de achadosdamayy (bicicleta, JBL Charge 6, PartyBox e patinete), com 33 imagens. Avaliação que cita PartyBox 120 excluída; esteira atual preservada por ser outro modelo.
+
+- [x] Importar o código e as configurações da loja do GitHub.
+- [x] Conectar o Lovable Cloud e aplicar a estrutura de dados original.
+- [x] Ativar o login por e-mail e passar na análise do código e nos 396 testes.
+- [x] Colocar as fotos do Mercado Livre nos produtos, completando galerias com produtos parecidos (48 fotos).
+- [x] Restaurar as 9 fotos da esteira e as 5 avaliações com foto a partir do site achadinhosdobras-esteira.
+- [ ] Faltam fotos da cor rosa do patinete, 2 do frigobar, 3 do cooktop e os vídeos.
+- [x] Validar no navegador a vitrine, o produto, o carrinho, o checkout e o acesso administrativo.
+- [x] Publicar e validar a loja em https://verifique-oferta-club.lovable.app.
+- [ ] Atualizar os webhooks de pagamento quando as configurações dos provedores estiverem disponíveis.
+- [ ] Aguardar os arquivos de dados e usuários antigos, caso o lojista queira trazê-los para o novo projeto.
