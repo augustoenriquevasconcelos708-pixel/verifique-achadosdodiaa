@@ -36,7 +36,7 @@ export function ProductPart4({ model }: { model: Model }) {
                 alt={product.title}
                 loading="lazy"
                 decoding="async"
-                className="h-20 w-20 shrink-0 rounded-lg bg-muted object-contain"
+                className="product-photo h-20 w-20 shrink-0 rounded-lg border border-border p-1"
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -103,7 +103,7 @@ export function ProductPart4({ model }: { model: Model }) {
                       onClick={() => pickUnit(unit, option.name)}
                       className={`flex min-w-0 flex-col items-center gap-1 rounded-lg border p-1.5 text-center text-[11px] leading-tight ${pick === option.name ? "border-2 border-brand font-bold text-brand" : "border-border"}`}
                     >
-                      {option.image && <img src={option.image} alt="" loading="lazy" decoding="async" className="aspect-square w-full max-w-16 rounded object-cover" />}
+                      {option.image && <img src={option.image} alt="" loading="lazy" decoding="async" className="product-photo w-full max-w-16 rounded p-0.5" />}
                       <span className="min-w-0 break-words">{option.name}</span>
                     </button>
                   ))}
@@ -133,7 +133,7 @@ export function ProductPart4({ model }: { model: Model }) {
                       alt={v.name}
                       loading="lazy"
                       decoding="async"
-                      className="h-10 w-10 rounded object-cover"
+                      className="product-photo h-10 w-10 rounded border border-border p-0.5"
                     />
                     <span className="min-w-0 flex-1 leading-tight">{christmasTreeOptionLabel(product.id, variationLabel(v))}</span>
                   </Button>
@@ -238,7 +238,7 @@ export function ProductPart4({ model }: { model: Model }) {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-20 w-20 shrink-0 rounded-lg object-cover"
+                        className="product-photo h-20 w-20 shrink-0 rounded-lg border border-border p-1"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="line-clamp-2 text-xs">{item.title}</p>

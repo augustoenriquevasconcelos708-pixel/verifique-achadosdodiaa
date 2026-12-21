@@ -201,7 +201,7 @@ export function Storefront() {
               </div>
               <div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto pb-1">
                 {allProducts.map((item) => <Link key={item.id} to={PRODUCT_PATH} search={(prev) => ({ ...prev, id: item.id })} className="w-[70%] shrink-0 overflow-hidden rounded-lg border border-border bg-card">
-                  <div className="relative"><img src={item.images[0]} alt={item.title} width={512} height={512} decoding="async" className="aspect-square w-full object-contain" loading={item.id === product.id ? "eager" : "lazy"} fetchPriority={item.id === product.id ? "high" : "auto"} />{item.discountPercent > 0 && <span className="absolute left-2 top-2 rounded-md bg-brand px-2 py-1 text-xs font-bold text-brand-foreground">-{item.discountPercent}%</span>}</div>
+                  <div className="relative"><img src={item.images[0]} alt={item.title} width={512} height={512} decoding="async" className="product-photo w-full p-3" loading={item.id === product.id ? "eager" : "lazy"} fetchPriority={item.id === product.id ? "high" : "auto"} />{item.discountPercent > 0 && <span className="absolute left-2 top-2 rounded-md bg-brand px-2 py-1 text-xs font-bold text-brand-foreground">-{item.discountPercent}%</span>}</div>
                   <div className="p-3"><p className="line-clamp-2 text-sm leading-snug"><OfficialTags />{item.title}</p><PriceTags product={item} /><Rating product={item} /><p className="mt-2 text-xl font-bold text-brand">{currency(item.price)}</p>{item.originalPrice > item.price && <p className="text-xs text-muted-foreground line-through">{currency(item.originalPrice)}</p>}</div>
                 </Link>)}
               </div>
@@ -223,7 +223,7 @@ export function Storefront() {
             {visible.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">Nenhum produto encontrado.</p>}
             <div className={list ? "divide-y divide-border" : "grid grid-cols-2 gap-2 py-3"}>
               {visible.map((item) => <article key={item.id} className={list ? "flex gap-3 py-3" : "overflow-hidden rounded-lg border border-border bg-card"}>
-                <Link to={PRODUCT_PATH} search={(prev) => ({ ...prev, id: item.id })} className={list ? "shrink-0" : "block"}><img src={item.images[0]} alt={item.title} loading="lazy" data-editor-field="product-image" data-editor-product={item.id} data-editor-label="foto do produto" className={list ? "h-28 w-28 rounded-lg object-contain" : "aspect-square w-full object-contain"} /></Link>
+                <Link to={PRODUCT_PATH} search={(prev) => ({ ...prev, id: item.id })} className={list ? "shrink-0" : "block"}><img src={item.images[0]} alt={item.title} loading="lazy" data-editor-field="product-image" data-editor-product={item.id} data-editor-label="foto do produto" className={list ? "product-photo h-28 w-28 rounded-lg border border-border p-1.5" : "product-photo w-full p-2"} /></Link>
                 <div className={list ? "min-w-0 flex-1" : "p-2"}>
                   <Link to={PRODUCT_PATH} search={(prev) => ({ ...prev, id: item.id })} className="line-clamp-2 text-sm font-semibold leading-snug" data-editor-field="product-title" data-editor-product={item.id} data-editor-label="título do produto"><OfficialTags />{item.title}</Link>
                   <PriceTags product={item} /><Rating product={item} />

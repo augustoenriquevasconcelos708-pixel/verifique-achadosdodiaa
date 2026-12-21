@@ -29,6 +29,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-photo: var(--photo-bg);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -129,6 +130,8 @@
   --background: oklch(1 0 0);
   --foreground: oklch(0.177638 0 0);
   --card: oklch(1 0 0);
+  /* Fundo fixo das fotos de produto e do QR Code: as fotos já vêm em fundo branco. */
+  --photo-bg: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
@@ -257,6 +260,13 @@
     linear-gradient(120deg, rgba(255, 255, 255, 0.1), transparent 60%);
 }
 
+/* Moldura única das fotos de produto: quadrada, foto inteira e centralizada em fundo branco. */
+@utility product-photo {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+  background-color: var(--photo-bg);
+}
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -386,6 +396,8 @@ textarea {
   --background: oklch(0.975 0.003 340);
   --foreground: oklch(0.23 0.008 340);
   --card: oklch(1 0 0);
+  /* Fundo fixo das fotos de produto e do QR Code: as fotos já vêm em fundo branco. */
+  --photo-bg: oklch(1 0 0);
   --secondary: oklch(0.975 0.004 340);
   --muted-foreground: oklch(0.49 0.008 340);
   --border: oklch(0.91 0.006 340);
@@ -552,6 +564,8 @@ textarea {
   --background: oklch(0.972 0.016 168);
   --foreground: oklch(0.255 0.025 170);
   --card: oklch(1 0 0);
+  /* Fundo fixo das fotos de produto e do QR Code: as fotos já vêm em fundo branco. */
+  --photo-bg: oklch(1 0 0);
   --primary: oklch(0.5 0.12 150);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.955 0.018 168);

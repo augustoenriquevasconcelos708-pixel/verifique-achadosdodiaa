@@ -112,11 +112,12 @@ useEffect(() => {
     let ativo = true;
     void (async () => {
       try {
-        const QR = await import("qrcode");
-        const url = await QR.toDataURL(pixCode, { width: 460, margin: 1 });
-        if (ativo) setPixImage(url);
-      } catch {
-        /* sem imagem, o copia e cola continua funcionando */
+        const { renderSVG } = await import("uqr");
+        const svg = renderSVG(pixCode, { border: 2, ecc: "M" });
+        if (ativo) setPixImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
+      } catch (error) {
+        // O copia e cola continua funcionando; o erro fica visível para diagnóstico.
+        console.error("Não foi possível gerar o QR Code do Pix.", error);
       }
     })();
     return () => {
@@ -400,7 +401,8 @@ const finalizarCompra = async () => {
       setPlaced(true);
       setPlacedStage("pagamento");
       window.scrollTo(0, 0);
-    } catch {
+    } catch (error) {
+      console.error("Falha ao gerar o Pix.", error);
       passo("Etapa:pix_falhou");
       const message = "Não foi possível gerar o Pix agora. Confira sua conexão e tente novamente.";
       setPixAviso(message);

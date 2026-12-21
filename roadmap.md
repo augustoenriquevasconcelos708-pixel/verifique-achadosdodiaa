@@ -35,3 +35,6 @@
 - [x] Painel admin: conta do lojista liberada como administradora, "ao vivo" gravando visitantes online, etapa "Na tela do Pix" contada, endereço de aviso de pagamento e links dos e-mails apontando para a loja atual, e prévia do editor atualizando ao digitar; todas as telas conferidas no navegador.
 - [ ] Painel admin: domínio de envio de e-mails ainda mostra o remetente da loja original (suportiktkk.shop); aguarda o lojista definir o domínio desta loja.
 - [ ] Painel admin: nenhuma plataforma de Pix está ativa; aguarda as chaves do Hidefy desta loja.
+
+- [x] QR code do Pix exibido na tela "Código do pagamento"; conferido com pedido simulado e lido de volta com o mesmo código.
+- [x] Fotos dos produtos em moldura única (quadrada, fundo branco, foto inteira) na loja, produto, carrinho e checkout; loja conferida no navegador.

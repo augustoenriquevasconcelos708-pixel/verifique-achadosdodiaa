@@ -15,6 +15,7 @@ if (placed && variant === "02" && !pago) {
       <PixTikTokScreen
         total={total}
         pixCode={pixCode}
+        pixImage={pixImage}
         pixAviso={pixAviso}
         copiado={pixCopiado}
         onCopy={copiarPix}
@@ -62,7 +63,9 @@ if (placed && variant === "02" && !pago) {
                 <img
                   src={pixImage}
                   alt="QR Code do Pix para pagar o pedido"
-                  className="mx-auto h-44 w-44 rounded-lg"
+                  width={208}
+                  height={208}
+                  className="mx-auto h-52 w-52 rounded-lg bg-photo"
                 />
               ) : (
                 <p className="text-[12px] text-muted-foreground">Gerando o QR Code...</p>

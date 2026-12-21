@@ -214,7 +214,7 @@ export function ProductPart1({ model }: { model: Model }) {
           <img
             src={selectedColor?.image}
             alt={selectedName}
-            className="h-10 w-10 shrink-0 rounded-lg bg-muted object-cover"
+            className="product-photo h-10 w-10 shrink-0 rounded-lg border border-border p-0.5"
           />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold">{selectedName}{extraLabel ? `, ${extraLabel}` : ""}</span>

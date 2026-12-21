@@ -149,7 +149,7 @@ function CartPage() {
                   {item.image ? <img
                     src={item.image}
                     alt={item.title}
-                    className="h-20 w-20 min-w-20 rounded-lg bg-muted object-contain"
+                    className="product-photo h-20 w-20 min-w-20 rounded-lg border border-border p-1"
                   /> : <span className="grid h-20 w-20 min-w-20 place-items-center rounded-lg bg-muted"><ShieldCheck className="size-9 text-brand" aria-label="Garantia estendida" /></span>}
                   <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
                     <div className="flex items-start justify-between gap-1.5">

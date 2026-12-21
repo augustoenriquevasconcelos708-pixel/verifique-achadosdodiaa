@@ -254,9 +254,9 @@ export function FieldLabel({ htmlFor, children }: { htmlFor: string; children: R
 
 const pad = (n: number) => String(n).padStart(2, "0");
 export function PixTikTokScreen({
-  total, pixCode, pixAviso, copiado, onCopy, orderId, items,
+  total, pixCode, pixImage, pixAviso, copiado, onCopy, orderId, items,
 }: {
-  total: number; pixCode: string | null; pixAviso: string | null; copiado: boolean;
+  total: number; pixCode: string | null; pixImage: string | null; pixAviso: string | null; copiado: boolean;
   onCopy: () => void; orderId: string | null;
   items: { id: string; title: string; quantity: number; price: number }[];
 }) {
@@ -314,6 +314,14 @@ export function PixTikTokScreen({
           </div>
           {pixCode ? (
             <>
+              <div className="mt-5 grid place-items-center">
+                {pixImage ? (
+                  <img src={pixImage} alt="QR Code do Pix para pagar o pedido" width={208} height={208} className="h-52 w-52 rounded-lg border border-border bg-photo" draggable={false} />
+                ) : (
+                  <p role="status" className="grid h-52 w-52 place-items-center rounded-lg border border-dashed border-border text-[12px] text-muted-foreground">Gerando o QR Code...</p>
+                )}
+                <p className="mt-2 text-[12px] text-muted-foreground">Escaneie com o app do seu banco ou copie o código abaixo</p>
+              </div>
               <p id="pix-copy-code" className="mt-5 overflow-x-auto whitespace-nowrap text-[22px] font-medium select-text">{pixCode}</p>
               <Button
                 type="button"
@@ -339,7 +347,7 @@ export function PixTikTokScreen({
 
         <h2 className="mt-10 text-[19px] font-extrabold">Como fazer pagamentos com Pix?</h2>
         <p className="mt-2 text-[14px] leading-snug">
-          Copie o código de pagamento acima, selecione Pix no seu app de internet ou de banco e cole o código.
+          Escaneie o QR Code acima com o app do seu banco, ou copie o código de pagamento, selecione Pix no app e cole o código.
         </p>
 
         {showOrder && (

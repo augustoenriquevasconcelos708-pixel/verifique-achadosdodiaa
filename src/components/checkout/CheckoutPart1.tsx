@@ -93,11 +93,11 @@ export function CheckoutPart1({ model }: { model: Model }) {
                 return (
                   <div key={item.id} className="border-b border-muted px-4 py-3.5">
                     <div className="flex gap-3">
-                      <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-muted">
+                      <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-[10px] border border-border bg-muted">
                         {item.image ? <img
                           src={item.image}
                           alt={item.title}
-                          className="h-full w-full object-cover"
+                          className="product-photo h-full w-full p-1"
                           loading="lazy"
                         /> : <ShieldCheck className="size-9 text-brand" aria-label="Garantia estendida" />}
                       </div>

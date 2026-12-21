@@ -87,14 +87,14 @@ export function variationLabel(v: { name: string; group?: string }) {
 export function RecommendationCard({ item, currentProductId, onChoose }: { item: StoreProduct; currentProductId: string; onChoose: () => void }) {
   return (
     <article className="overflow-hidden rounded-lg border border-border">
-      <Link to="/produto" search={(prev) => nextProductSearch(prev, currentProductId, item.id)} className="block aspect-square overflow-hidden bg-muted/60 p-2">
+      <Link to="/produto" search={(prev) => nextProductSearch(prev, currentProductId, item.id)} className="block aspect-square overflow-hidden">
         <img
           src={item.image}
           alt={item.title}
           loading="lazy"
           width={1024}
           height={1024}
-          className="h-full w-full object-contain"
+          className="product-photo h-full w-full p-2"
         />
       </Link>
       <div className="p-2">
