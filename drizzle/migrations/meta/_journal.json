@@ -8,6 +8,13 @@
       "when": 1797889669074,
       "tag": "0000_snapshot_tracking_provider_on_order",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797890699218,
+      "tag": "0001_fix_live_presence_and_admin_grant",
+      "breakpoints": true
     }
   ]
 }

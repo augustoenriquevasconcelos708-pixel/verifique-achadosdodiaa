@@ -11,6 +11,12 @@ import { normalizeStoreContent, type StoreContent } from "@/lib/store-editor-con
  */
 export const EDITOR_PREVIEW_NAME = "store-editor-preview";
 export const EDITOR_MSG = "store-editor";
+/**
+ * The preview frame loads this same store from the same address and talks to the editor
+ * through origin-checked messages, so it needs scripts and the store's own origin together.
+ * An opaque-origin frame cannot load the store's scripts, which left the preview static.
+ */
+export const EDITOR_PREVIEW_SANDBOX = "allow-scripts allow-forms allow-same-origin";
 
 export function isEditorPreview(): boolean {
   if (typeof window === "undefined") return false;

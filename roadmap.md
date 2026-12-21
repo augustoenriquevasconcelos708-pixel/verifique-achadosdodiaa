@@ -31,3 +31,7 @@
 
 - [x] Trackr como rastreio principal: endereço salvo em segredo, plataforma ativa definida e pedido de teste aceito pelo Trackr (resposta 200).
 - [ ] Trackr: publicar e confirmar um Pix real pago chegando ao Trackr.
+
+- [x] Painel admin: conta do lojista liberada como administradora, "ao vivo" gravando visitantes online, etapa "Na tela do Pix" contada, endereço de aviso de pagamento e links dos e-mails apontando para a loja atual, e prévia do editor atualizando ao digitar; todas as telas conferidas no navegador.
+- [ ] Painel admin: domínio de envio de e-mails ainda mostra o remetente da loja original (suportiktkk.shop); aguarda o lojista definir o domínio desta loja.
+- [ ] Painel admin: nenhuma plataforma de Pix está ativa; aguarda as chaves do Hidefy desta loja.

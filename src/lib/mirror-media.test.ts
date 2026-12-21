@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isStoreHost, mirrorMediaScript, officialMediaUrl } from "./mirror-media";
 
-const OFFICIAL = "https://achadinhosdathay.lovable.app";
+const OFFICIAL = "https://verifique-achadosdodiaa.lovable.app";
 
 describe("recuperação de mídia no espelhamento", () => {
   it("troca só a origem de uma mídia relativa que falhou no espelho", () => {
@@ -14,7 +14,7 @@ describe("recuperação de mídia no espelhamento", () => {
   it("não mexe em nada no domínio oficial nem na prévia", () => {
     expect(officialMediaUrl("/media/loja/fundo-cabecalho.webp", `${OFFICIAL}/loja`, OFFICIAL)).toBeNull();
     expect(officialMediaUrl("/media/loja/fundo-cabecalho.webp", "http://localhost:8080/loja", OFFICIAL)).toBeNull();
-    expect(isStoreHost("achadinhosdathay.lovable.app")).toBe(true);
+    expect(isStoreHost("verifique-achadosdodiaa.lovable.app")).toBe(true);
     expect(isStoreHost("lord.nutrionlife.online")).toBe(false);
   });
 

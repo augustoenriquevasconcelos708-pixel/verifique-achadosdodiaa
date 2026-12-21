@@ -61,3 +61,6 @@ Common findings:
 
 - O cliente é empacotado em poucos arquivos (grupos `vendor` e `shared` em `vite.config.ts`), porque espelhos limitam requisições por visitante; bibliotecas pesadas e raras entram por `lazy`, nunca nesses grupos.
 - Mídia que falha num domínio espelhado é recuperada só pelo script de `src/lib/mirror-media.ts` no `<head>`: troca apenas a origem da mídia para a loja oficial, sem repetir a mesma mídia no elemento e sem navegar.
+- The store editor preview frame takes its sandbox from `EDITOR_PREVIEW_SANDBOX` (scripts plus same origin): an opaque-origin frame cannot load the store's scripts or pass the origin-checked message bridge.
+- `PUBLISHED_SITE` in `src/lib/payment-providers.ts` is the single source of the store's public address (webhooks, e-mail links, mirror media); update it when the published address changes.
+- Admin access comes only from rows in `user_roles`; never hard-code an e-mail that receives the admin role.

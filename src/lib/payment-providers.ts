@@ -48,7 +48,7 @@ export function kirvusMayCheck(createdAt: string, lastCheckedAt: string | null, 
   return !lastCheckedAt || now - new Date(lastCheckedAt).getTime() >= KIRVUS_CHECK_INTERVAL_MS;
 }
 
-export const PUBLISHED_SITE = "https://achadinhosdathay.lovable.app";
+export const PUBLISHED_SITE = "https://verifique-achadosdodiaa.lovable.app";
 /** Endereço público https para avisos de pagamento; ignora valores inválidos (ex.: placeholder após remix). */
 export function publicSiteUrl(raw: string | undefined): string {
   try {

@@ -85,7 +85,7 @@ function AdminOverview() {
   const [period, setPeriod] = useState<PeriodId>("hoje");
   const fetchAnalytics = useServerFn(getAdminAnalytics);
   const report = useQuery({
-    queryKey: ["admin", "analytics", period], staleTime: 5_000, refetchInterval: 30_000,
+    queryKey: ["admin", "analytics", period], staleTime: 5_000, refetchInterval: 15_000, placeholderData: (previous) => previous,
     queryFn: async () => {
       const raw = await fetchAnalytics({ data: { period: period } });
       return z.custom<AdminAnalyticsReport>((value) => typeof value === "object" && value !== null && "overview" in value).parse(JSON.parse(raw));
@@ -93,7 +93,7 @@ function AdminOverview() {
   });
   
   
-  const admin = { isLoading: report.isLoading, data: !report.error };
+  const admin = { isLoading: report.isLoading, data: Boolean(report.data) };
   const presence = { data: report.data?.presence };
 
   if (admin.isLoading) {
@@ -102,7 +102,9 @@ function AdminOverview() {
   if (admin.data !== true) {
     return (
       <p className="rounded-xl border border-dashed border-border p-6 text-center text-[13px] text-muted-foreground">
-        Não foi possível atualizar os dados. Nenhum número foi estimado; tente novamente.
+        {report.error instanceof Error && report.error.message.includes("Acesso restrito")
+          ? "Esta conta não tem permissão de administrador. Entre com a conta administradora da loja."
+          : "Não foi possível atualizar os dados. Nenhum número foi estimado; tente novamente."}
       </p>
     );
   }
@@ -283,7 +285,7 @@ function AdminOverview() {
                 <span className="relative flex size-2.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-50" /><span className="relative inline-flex size-2.5 rounded-full bg-success" /></span>
                 <h2 className="font-display text-lg font-bold">Pessoas online agora</h2>
               </div>
-              <p className="mt-1 text-[12px] text-muted-foreground">Atualiza a cada 8 segundos</p>
+              <p className="mt-1 text-[12px] text-muted-foreground">Atualiza a cada 15 segundos</p>
             </div>
             <p className="text-4xl font-bold tabular-nums">{online.length}</p>
           </div>
