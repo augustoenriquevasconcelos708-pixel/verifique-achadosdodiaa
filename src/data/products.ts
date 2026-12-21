@@ -2,6 +2,7 @@ import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import { referenceProducts } from "./reference-products";
 import { frigobarProduct } from "./frigobar";
 import { tvTclProduct } from "./tv-tcl";
+import { TREADMILL_PRODUCT_ID, treadmillAccessoryBumps } from "./treadmill-accessories";
 import { catalogItemFromProduct, getRegisteredCatalogItem, registeredImportedProducts } from "@/lib/imported-catalog";
 import garantiaEstendidaImg from "@/assets/garantia-estendida-12-meses-selo.png.asset.json";
 import christmasKitImg from "@/assets/arvores-natal/kit-140-enfeites-natal.webp.asset.json";
@@ -83,7 +84,7 @@ export interface Product {
   reviewsSourceStoreTotal?: number | undefined;
   id: string; title: string; images: string[]; discountPercent: number; price: number; originalPrice: number; couponText: string; bonusText: string; rating: number; ratingCount: number; soldCount: number; deliveryDate: string; shippingFee: number; freeShipping: boolean; variations: Variation[]; offers: { title: string; description: string; tone: "mint" | "pink" }[]; creatorVideos: CreatorVideo[]; reviewsTotal: number; reviewsAverage: number; reviewsWithMedia: string; reviewsBreakdown: { stars: number; count: string }[]; reviews: Review[]; store: { name: string; storeReviews: string; soldCount: string; responseRate: string; onTimeRate: string; avatarColor: string; logo?: string; }; moreFromStore: StoreProduct[]; description: string[]; descriptionImages?: string[]; specs: { label: string; value: string }[]; differentials: string[]; warranty: string[]; recommendations: StoreProduct[]; mainOptionLabel?: string; variationGroupLabel?: string; optionGroups?: { name: string; values: string[] }[];
 }
-export interface OrderBump { id: string; productId: string; title: string; price: number; originalPrice: number; image: string; kind?: "warranty"; onlyForProductId?: string; }
+export interface OrderBump { id: string; productId: string; title: string; description?: string; price: number; originalPrice: number; image: string; kind?: "warranty"; onlyForProductId?: string; }
 export interface ComboOption { id: string; title: string; subtitle: string; price: number; originalPrice: number; image: string; }
 export const currency = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -208,6 +209,7 @@ export const orderBumps: OrderBump[] = [
     id: "order-bump-garantia-estendida-12-meses",
     productId: "garantia-estendida-12-meses",
     title: "Garantia estendida de 12 meses",
+    description: "Quebrou? A gente troca ou conserta grátis por 12 meses + cobertura contra danos.",
     price: 12.9,
     originalPrice: 12.9,
     image: garantiaEstendidaImg.url,
@@ -257,13 +259,18 @@ export const orderBumps: OrderBump[] = [
     image: christmasKitImg.url,
     onlyForProductId: "ref-20457",
   },
+  ...treadmillAccessoryBumps,
 ];
+
+const TREADMILL_TOP_BUMP_IDS = ["order-bump-garantia-estendida-12-meses", "order-bump-ref-20450"];
 
 /** Oculta o bump quando o mesmo produto já é o item principal do checkout. */
 export function orderBumpsForItems(items: readonly { id: string }[]) {
   const bumpIds = new Set(orderBumps.map((offer) => offer.id));
   const mainProductIds = new Set(items.filter((item) => !bumpIds.has(item.id)).flatMap((item) => [item.id, item.id.replace(/-\d+$/, "")]));
   if (mainProductIds.has("ref-20457")) return orderBumps.filter((offer) => offer.onlyForProductId === "ref-20457");
+  // Esteira: garantia e bicicleta no topo, depois os acessórios dela.
+  if (mainProductIds.has(TREADMILL_PRODUCT_ID)) return orderBumps.filter((offer) => TREADMILL_TOP_BUMP_IDS.includes(offer.id) || offer.onlyForProductId === TREADMILL_PRODUCT_ID);
   return orderBumps.filter((offer) => !offer.onlyForProductId && !mainProductIds.has(offer.productId));
 }
 

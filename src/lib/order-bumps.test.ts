@@ -53,9 +53,9 @@ describe("order bumps do checkout", () => {
   });
 
   it("não oferece novamente o produto principal, mas mantém um bump adicionado visível", () => {
-    assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }]).length, 4);
+    assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }]).length, 6);
     assert.deepEqual(orderBumpsForItems([{ id: "ref-20450-0" }]).map(item => item.productId), ["garantia-estendida-12-meses", "ref-frigobar-mondial-73l", "ref-20449"]);
-    assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }, { id: "order-bump-ref-20450" }]).length, 4);
+    assert.equal(orderBumpsForItems([{ id: "ref-20455-0" }, { id: "order-bump-ref-20450" }]).length, 6);
   });
 
   it("não oferece o frigobar quando ele já é o item principal, em qualquer cor", () => {
@@ -63,6 +63,30 @@ describe("order bumps do checkout", () => {
       const visible = orderBumpsForItems([{ id: main }]);
       assert.equal(visible.some(item => item.productId === "ref-frigobar-mondial-73l"), false);
       assert.equal(visible.length, 3);
+    }
+  });
+
+  it("oferece na esteira a garantia, a bicicleta e os quatro acessórios, nesta ordem e com estes preços", () => {
+    for (const id of ["ref-20455", "ref-20455-0", "ref-20455-1"]) {
+      assert.deepEqual(orderBumpsForItems([{ id }]).map(({ productId, price, originalPrice }) => ({ productId, price, originalPrice })), [
+        { productId: "garantia-estendida-12-meses", price: 12.9, originalPrice: 12.9 },
+        { productId: "ref-20450", price: 77.9, originalPrice: orderBumps.find(item => item.productId === "ref-20450")?.originalPrice },
+        { productId: "tapete-protecao-esteira", price: 79.9, originalPrice: 129.9 },
+        { productId: "garrafa-termica-esportiva-750ml", price: 39.9, originalPrice: 69.9 },
+        { productId: "kit-faixas-elasticas-resistencia", price: 34.9, originalPrice: 59.9 },
+        { productId: "toalha-esportiva-microfibra", price: 24.9, originalPrice: 39.9 },
+      ]);
+    }
+  });
+
+  it("cobra os acessórios junto da esteira e os recusa em outros produtos", () => {
+    const ids = ["order-bump-tapete-protecao-esteira", "order-bump-garrafa-termica-esportiva-750ml", "order-bump-kit-faixas-elasticas-resistencia", "order-bump-toalha-esportiva-microfibra"];
+    const validated = validatePaymentItems([{ id: "ref-20455-0", quantity: 1 }, ...ids.map(id => ({ id, quantity: 1 }))]);
+    assert.equal(validated.slice(1).reduce((sum, item) => sum + Math.round(item.price * 100), 0), 17960);
+    for (const id of ids) {
+      assert.equal(orderBumpsForItems([{ id: "ref-20450-0" }]).some(item => item.id === id), false);
+      assert.throws(() => validatePaymentItems([{ id: "ref-20450-0", quantity: 1 }, { id, quantity: 1 }]));
+      assert.throws(() => validatePaymentItems([{ id, quantity: 1 }]));
     }
   });
 

@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { currency } from "@/data/products";
 import ticketImg from "@/assets/ticket.png";
 import pixLogo from "@/assets/pix-logo/pix-simbolo-atual.png.asset.json";
@@ -66,8 +67,13 @@ export function CheckoutPart2({ model }: { model: Model }) {
               </div>
              </section>
 
-          {checkoutOffers.length > 0 && <section className="mt-2 space-y-2 bg-background px-4 py-3">
-            <h2 className="sr-only">Acho que você vai gostar destas ofertas ;)</h2>
+          {checkoutOffers.length > 0 && <section className="mt-2 bg-background px-4 py-4">
+            <h2 className="flex items-center gap-2 text-base font-bold leading-tight">
+              <ShoppingBag className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+              Leve junto com desconto
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground">Só nesta compra. Toque para adicionar ao pedido.</p>
+            <div className="mt-3 space-y-2.5">
             {checkoutOffers.map((offer) => {
               const inCart = items.some((item) => item.id === offer.id);
               const discountPercent = Math.max(0, Math.round((1 - offer.price / offer.originalPrice) * 100));
@@ -80,33 +86,30 @@ export function CheckoutPart2({ model }: { model: Model }) {
                   onClick={() => inCart
                     ? removeItem(offer.id)
                     : addOrderItem({ id: offer.id, title: offer.title, image: offer.image, price: offer.price, originalPrice: offer.originalPrice })}
-                  className={`h-auto w-full whitespace-normal p-0 overflow-hidden rounded-lg border text-left ${inCart ? "border-brand bg-brand-soft" : offer.kind === "warranty" ? "border-2 border-brand bg-background" : "border-border bg-background"}`}
+                  className={`h-auto w-full whitespace-normal rounded-2xl border-2 p-0 text-left ${inCart ? "border-brand bg-brand-soft hover:bg-brand-soft" : "border-border bg-background hover:bg-background"}`}
                 >
-                  <span className="relative grid w-full min-w-0 grid-cols-[1.25rem_4rem_minmax(0,1fr)] items-center gap-3 p-3 pt-7">
-                    <span className="absolute right-2 top-2 rounded bg-brand px-2 py-0.5 text-[10px] font-bold text-brand-foreground">
-                      {offer.kind === "warranty" || discountPercent === 0 ? "Recomendado" : `${discountPercent}% OFF`}
-                    </span>
-                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 ${inCart ? "border-brand bg-brand" : "border-muted-foreground"}`} aria-hidden="true">
-                      {inCart && <Check className="size-3.5 text-brand-foreground" strokeWidth={3} />}
-                    </span>
-                    <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-offer-thumb-border bg-offer-thumb p-1">
-                      <img src={offer.image} alt={offer.title} className="h-full w-full object-contain mix-blend-multiply" draggable={false} />
+                  <span className="grid w-full min-w-0 grid-cols-[5rem_minmax(0,1fr)_auto] items-start gap-3 p-3">
+                    <span className="flex h-20 w-20 shrink-0 items-center justify-center self-center overflow-hidden rounded-lg">
+                      <img src={offer.image} alt="" className="h-full w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" width={160} height={160} draggable={false} />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-xs font-medium leading-tight text-foreground">{offer.title}</span>
-                      <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
-                        {discountPercent > 0 && <span className="text-xs text-muted-foreground line-through">{currency(offer.originalPrice)}</span>}
-                        <span className="text-sm font-bold text-brand">Por {currency(offer.price)}</span>
+                      <span className="block text-sm font-bold leading-snug text-foreground">{offer.title}</span>
+                      {offer.description && <span className="mt-1 block text-xs font-normal leading-snug text-muted-foreground">{offer.description}</span>}
+                      <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        {discountPercent > 0 && <span className="text-xs font-normal text-muted-foreground line-through">{currency(offer.originalPrice)}</span>}
+                        <span className="text-base font-extrabold leading-none text-brand">+ {currency(offer.price)}</span>
+                        {discountPercent > 0 && <span className="rounded bg-brand px-1.5 py-0.5 text-[10px] font-bold leading-none text-brand-foreground">-{discountPercent}%</span>}
                       </span>
-                      {offer.kind === "warranty" ? <>
-                        <span className="mt-1 block text-[11px] leading-snug text-muted-foreground">Quebrou? A gente troca ou conserta grátis por 12 meses + cobertura contra danos.</span>
-                        <span className="mt-0.5 block text-[10px] font-semibold text-success">Menos de {currency(Math.ceil(offer.price / 12 * 100) / 100)} por mês de proteção</span>
-                      </> : discountPercent > 0 && <span className="mt-0.5 block text-[10px] text-success">Você economiza {currency(offer.originalPrice - offer.price)}</span>}
+                      {offer.kind === "warranty" && <span className="mt-1.5 block text-[11px] font-semibold text-success">Menos de {currency(Math.ceil(offer.price / 12 * 100) / 100)} por mês de proteção</span>}
+                    </span>
+                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 ${inCart ? "border-brand bg-brand" : "border-border bg-background"}`} aria-hidden="true">
+                      {inCart && <Check className="size-4 text-brand-foreground" strokeWidth={3} />}
                     </span>
                   </span>
                 </Button>
               );
             })}
+            </div>
           </section>}
 
           {/* PAGAMENTO */}
