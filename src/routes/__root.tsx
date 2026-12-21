@@ -167,7 +167,7 @@ function RootComponent() {
         {!privateOrderPage && !adminPage && !editorPreview && <Tracking />}
         {!privateOrderPage && !adminPage && !editorPreview && <ClarityTracker />}
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        {lightweight || privateOrderPage ? <Outlet /> : <Suspense fallback={<div role="status" aria-label="Carregando loja" className="min-h-screen bg-background" />}><CartProvider><Outlet /></CartProvider></Suspense>}
+        {lightweight ? <Outlet /> : <Suspense fallback={<div role="status" aria-label="Carregando loja" className="min-h-screen bg-background" />}><CartProvider><Outlet /></CartProvider></Suspense>}
         {!adminPage && <footer className="bg-background px-4 py-5 text-center text-xs text-muted-foreground"><a href="/privacidade" className="underline">Privacidade e escolhas de publicidade</a></footer>}
     </QueryClientProvider>
   );
