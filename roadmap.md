@@ -28,3 +28,6 @@
 - [ ] Aguardar os arquivos de dados e usuários antigos, caso o lojista queira trazê-los para o novo projeto.
 
 - [x] Atualizar a marca para Achadinhos do Dia e substituir as logos pela imagem enviada sem borda preta; vitrine, produto e carrinho conferidos, com 31 testes passando.
+
+- [x] Trackr como rastreio principal: endereço salvo em segredo, plataforma ativa definida e pedido de teste aceito pelo Trackr (resposta 200).
+- [ ] Trackr: publicar e confirmar um Pix real pago chegando ao Trackr.
