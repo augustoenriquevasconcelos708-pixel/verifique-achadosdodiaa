@@ -178,7 +178,7 @@ export function Storefront() {
         <div className="store-campaign-strip mx-3 mb-2.5 mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-brand/40 px-3.5 py-2.5 shadow-md">
           <div className="flex min-w-0 items-center gap-2">
             <span className="inline-flex shrink-0 items-center gap-1 rounded bg-brand px-[7px] py-[3px] text-[10px] font-black tracking-[0.7px] text-brand-foreground"><Star className="size-[11px]" strokeWidth={3} /> BLACK FRIDAY</span>
-            <span className="truncate text-xs font-bold text-brand-foreground">Festival de Ofertas da Thay</span>
+            <span className="truncate text-xs font-bold text-brand-foreground">Festival de Ofertas do Dia</span>
           </div>
           <span className="shrink-0 text-[11px] font-extrabold uppercase tracking-[0.5px] text-store-campaign-accent">Até 90% OFF</span>
         </div>
