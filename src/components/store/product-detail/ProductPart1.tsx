@@ -56,7 +56,7 @@ export function ProductPart1({ model }: { model: Model }) {
         <div className="relative bg-background">
           <div
             ref={galleryRef}
-            className="no-scrollbar flex h-[min(100vw,448px,52svh)] snap-x snap-mandatory overflow-x-auto overflow-y-hidden"
+            className="no-scrollbar flex aspect-square w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden"
             onScroll={(e) => {
               const el = e.currentTarget;
               setSlide(Math.round(el.scrollLeft / el.clientWidth));
