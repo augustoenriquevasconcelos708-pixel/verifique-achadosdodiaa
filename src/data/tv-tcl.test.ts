@@ -7,12 +7,22 @@ import { validatePaymentItems } from "@/lib/payment-validation";
 const id = "ref-tv-tcl-55c6k";
 
 describe("Smart TV TCL 55C6K", () => {
-  it("é vendida por R$ 3.672,50, sem preço riscado nem desconto", () => {
+  it("é vendida por R$ 136,90, com preço original e desconto", () => {
     const product = getProduct(id);
-    assert.equal(product?.price, 3672.5);
+    assert.equal(product?.price, 136.9);
     assert.equal(product?.originalPrice, 3672.5);
-    assert.equal(product?.discountPercent, 0);
-    assert.equal(validatePaymentItems([{ id: `${id}-0`, quantity: 1 }])[0]?.price, 3672.5);
+    assert.equal(product?.discountPercent, 96);
+    assert.equal(validatePaymentItems([{ id: `${id}-0`, quantity: 1 }])[0]?.price, 136.9);
+  });
+
+  it.each([
+    { index: 1, size: 43, price: 89.9, originalPrice: 2599 },
+    { index: 2, size: 32, price: 71.9, originalPrice: 1249 },
+  ])("vende a TV $size polegadas pelo preço com desconto de R$ $price", ({ index, price, originalPrice }) => {
+    const product = getProduct(id);
+    assert.equal(product?.variations[index]?.price, price);
+    assert.equal(product?.variations[index]?.originalPrice, originalPrice);
+    assert.equal(validatePaymentItems([{ id: `${id}-${index}`, quantity: 1 }])[0]?.price, price);
   });
 
   it("mantém as 10 fotos do carrossel e as mídias das 13 avaliações em public/media/tv-tcl-55c6k", () => {
@@ -32,11 +42,11 @@ describe("Smart TV TCL 55C6K", () => {
     const product = getProduct(id);
     assert.deepEqual(product?.variations.map((option) => option.name), ["55 polegadas", "43 polegadas", "32 polegadas"]);
     const [tv55, tv43, tv32] = validatePaymentItems([0, 1, 2].map((option) => ({ id: `${id}-${option}`, quantity: 1 })));
-    assert.equal(tv55?.price, 3672.5);
+    assert.equal(tv55?.price, 136.9);
     assert.match(tv55?.title ?? "", /55C6K — 55 polegadas/);
-    assert.equal(tv43?.price, 1709.1);
+    assert.equal(tv43?.price, 89.9);
     assert.equal(tv43?.title, 'Smart TV 43" TCL Full HD QLED 43S5K Google TV 2 HDMI — 43 polegadas');
-    assert.equal(tv32?.price, 1123.77);
+    assert.equal(tv32?.price, 71.9);
     assert.match(tv32?.title ?? "", /32S5K — 32 polegadas/);
     assert.doesNotMatch(`${tv43?.title} ${tv32?.title}`, /55|C6K/);
   });

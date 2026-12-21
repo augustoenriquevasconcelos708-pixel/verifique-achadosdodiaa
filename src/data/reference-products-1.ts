@@ -191,7 +191,7 @@ export const referenceProductsPart1: Product[] = [
       esteiraCarrossel08.url,
       esteiraCarrossel09.url
     ],
-    "price": 83.9,
+    "price": 89.9,
     "originalPrice": 625.0,
     "discountPercent": 86,
     "couponText": "Cupom de frete grátis · Sem gasto mínimo",

@@ -3,8 +3,8 @@ import type { Variation } from "./products";
 /** Mídias salvas como arquivos reais em public/media/tv-tcl-32s5k/. */
 const media = (file: string) => `/media/tv-tcl-32s5k/${file}`;
 
-/** Preço do anúncio de referência; o riscado e o desconto saem daqui. */
-export const TV_TCL_32_PRICE = 1123.77;
+/** Preço promocional definido pelo lojista; o riscado e o desconto saem daqui. */
+export const TV_TCL_32_PRICE = 71.9;
 export const TV_TCL_32_ORIGINAL_PRICE = 1249;
 
 /** O anúncio de origem não mostra o nome de quem avaliou. */

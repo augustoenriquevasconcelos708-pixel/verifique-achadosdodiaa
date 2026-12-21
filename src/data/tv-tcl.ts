@@ -8,7 +8,7 @@ const media = (file: string) => `/media/tv-tcl-55c6k/${file}`;
 
 export const TV_TCL_PRODUCT_ID = "ref-tv-tcl-55c6k";
 /** Preço de venda da TV; o riscado e o desconto saem daqui. */
-export const TV_TCL_PRICE = 3672.5;
+export const TV_TCL_PRICE = 136.9;
 export const TV_TCL_ORIGINAL_PRICE = 3672.5;
 
 /** O anúncio de origem não mostra o nome de quem avaliou. */
