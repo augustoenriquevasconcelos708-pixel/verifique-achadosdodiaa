@@ -84,7 +84,7 @@ export function ProductPart1({ model }: { model: Model }) {
                 loop
                 playsInline
                 preload="none"
-                className="h-full w-full object-cover"
+                className="h-full w-full bg-foreground object-contain"
               />
               <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-foreground/60 px-2 py-0.5 text-[10px] font-medium text-background">
                 <Play className="h-3 w-3 fill-current" /> Toque para reproduzir
