@@ -2,10 +2,12 @@ import { Check } from "lucide-react";
 import { ShoppingBag } from "lucide-react";
 import { currency } from "@/data/products";
 import ticketImg from "@/assets/ticket.png";
-import pixLogo from "@/assets/pix-logo/pix-simbolo-atual.png.asset.json";
+
 import { Button } from "@/components/ui/button";
 import { SHIPPING_OPTIONS } from "./checkout-shared";
 import type { useCheckoutModel } from "./checkout-model";
+const pixLogo = "/media/pix-logo/pix-simbolo-atual.png";
+
 type Model = ReturnType<typeof useCheckoutModel>;
 export function CheckoutPart2({ model }: { model: Model }) {
   const { pixAviso, items, passo, removeItem, shippingLoading, shipping, setShipping, checkoutOffers, addOrderItem, setCardModal, setInfoOpen } = model;
@@ -119,7 +121,7 @@ export function CheckoutPart2({ model }: { model: Model }) {
             {/* Pix */}
             <label htmlFor="pagamento-pix" aria-label="Pix" className="flex cursor-pointer items-center gap-3 border-b border-muted py-3.5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-muted">
-                <img src={pixLogo.url} alt="" aria-hidden="true" className="h-6 w-6 object-contain" draggable={false} />
+                <img src={pixLogo} alt="" aria-hidden="true" className="h-6 w-6 object-contain" draggable={false} />
               </span>
               <span className="flex-1">
                 <span className="block text-sm font-semibold">Pix</span>

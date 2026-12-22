@@ -1,12 +1,6 @@
 import { OFFICIAL_STORE_NAME } from "@/data/store-name";
 import type { Product } from "./products";
-import foto1 from "@/assets/products/escorredor/escorredor-carrossel-01.jpeg.asset.json";
-import foto2 from "@/assets/products/escorredor/escorredor-carrossel-02.jpeg.asset.json";
-import foto3 from "@/assets/products/escorredor/escorredor-carrossel-03.jpeg.asset.json";
-import foto4 from "@/assets/products/escorredor/escorredor-carrossel-04.jpeg.asset.json";
-import foto5 from "@/assets/products/escorredor/escorredor-carrossel-05.jpeg.asset.json";
-import foto6 from "@/assets/products/escorredor/escorredor-carrossel-06.jpeg.asset.json";
-import foto7 from "@/assets/products/escorredor/escorredor-carrossel-07.jpeg.asset.json";
+
 import foto8 from "@/assets/products/escorredor/escorredor-carrossel-08.jpeg.asset.json";
 import foto9 from "@/assets/products/escorredor/escorredor-carrossel-09.jpeg.asset.json";
 import foto10 from "@/assets/products/escorredor/escorredor-carrossel-10.jpeg.asset.json";
@@ -17,13 +11,21 @@ import beatriz from "@/assets/products/escorredor/beatriz-silva.jpeg.asset.json"
 import ana from "@/assets/products/escorredor/ana-clara.jpeg.asset.json";
 import havyla from "@/assets/products/escorredor/havyla-santos.jpeg.asset.json";
 
+const foto1 = "/media/products/escorredor/escorredor-carrossel-01.jpeg";
+const foto2 = "/media/products/escorredor/escorredor-carrossel-02.jpeg";
+const foto3 = "/media/products/escorredor/escorredor-carrossel-03.jpeg";
+const foto4 = "/media/products/escorredor/escorredor-carrossel-04.jpeg";
+const foto5 = "/media/products/escorredor/escorredor-carrossel-05.jpeg";
+const foto6 = "/media/products/escorredor/escorredor-carrossel-06.jpeg";
+const foto7 = "/media/products/escorredor/escorredor-carrossel-07.jpeg";
+
 export const ESCORREDOR_PRODUCT_ID = "ref-escorredor-2-andares";
 
 /** Preço de venda e preço "de" (riscado) definidos pelo lojista; o desconto sai dos dois. */
 export const escorredorPrice = 49.9;
 export const escorredorOriginalPrice = 129.9;
 
-const gallery = [foto1.url, foto2.url, foto3.url, foto4.url, foto5.url, foto6.url, foto7.url, foto8.url];
+const gallery = [foto1, foto2, foto3, foto4, foto5, foto6, foto7, foto8.url];
 
 /** Título e textos escritos a partir das fotos do anúncio; o link do TikTok não pôde ser lido. */
 export const escorredorProduct: Product = {
@@ -42,7 +44,7 @@ export const escorredorProduct: Product = {
   deliveryDate: "em até 15 dias úteis",
   shippingFee: 0,
   freeShipping: true,
-  variations: [{ name: "Preto", image: foto1.url, images: gallery }],
+  variations: [{ name: "Preto", image: foto1, images: gallery }],
   offers: [{ title: "Cupom de frete grátis", description: "Sem gasto mínimo", tone: "mint" }],
   creatorVideos: [],
   reviewsTotal: 4,

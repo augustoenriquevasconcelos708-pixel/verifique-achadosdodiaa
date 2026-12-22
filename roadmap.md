@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Auditar 1.134 ponteiros `.asset.json`: 98 imagens recuperadas para `public/media/`, 92 referências convertidas e 98 ponteiros removidos; 1.036 arquivos indisponíveis preservados e listados em planilhas. Build, lint, 42 testes das áreas alteradas e 98/98 arquivos locais conferidos; a suíte completa tem 409 testes passando e mantém duas falhas antigas do clonador por `/tmp/esteiratkbr-source/extension/extract.js` ausente.
+
 - [ ] Espelhamento: página em poucos arquivos e recuperação de fotos pela loja oficial prontas e conferidas localmente; falta publicar e repetir o teste no link real (lord.nutrionlife.online), que bloqueou o teste com erro 1015 da Cloudflare do próprio domínio.
 
 - [ ] Kit 3 calças jeans wide leg: preço total R$ 59,90 e tabela 36–54 recebidos e salvos; anúncio MLB4643354827 bloqueado por verificação de segurança. Aguarda fotos das calças e opções de cores para ativar no catálogo e conferir a compra.

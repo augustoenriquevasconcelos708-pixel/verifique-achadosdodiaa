@@ -1,16 +1,19 @@
-import mayy20453Review1Image1 from "@/assets/products/mayy-reviews/ref-20453/fabiano-perfil.jpg.asset.json";
-import mayy20453Review1Image2 from "@/assets/products/mayy-reviews/ref-20453/fabiano-produto-1.jpeg.asset.json";
-import mayy20453Review2Image1 from "@/assets/products/mayy-reviews/ref-20453/ana-paula-perfil.jpg.asset.json";
-import mayy20453Review2Image2 from "@/assets/products/mayy-reviews/ref-20453/ana-paula-produto-1.jpeg.asset.json";
-import mayy20453Review2Image3 from "@/assets/products/mayy-reviews/ref-20453/ana-paula-produto-2.jpeg.asset.json";
-import mayy20453Review3Image1 from "@/assets/products/mayy-reviews/ref-20453/havyla-perfil.jpg.asset.json";
-import mayy20453Review3Image2 from "@/assets/products/mayy-reviews/ref-20453/havyla-produto-1.jpeg.asset.json";
-import jblCharge6Carrossel01 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-01.webp.asset.json";
-import jblCharge6Carrossel02 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-02.webp.asset.json";
-import jblCharge6Carrossel03 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-03.webp.asset.json";
-import jblCharge6Carrossel04 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-04.webp.asset.json";
-import jblCharge6Carrossel05 from "@/assets/products/jbl-charge-6/jbl-charge-6-carrossel-05.webp.asset.json";
+
+
 import type { Product } from "./products";
+
+const mayy20453Review1Image1 = "/media/products/mayy-reviews/ref-20453/fabiano-perfil.jpg";
+const mayy20453Review1Image2 = "/media/products/mayy-reviews/ref-20453/fabiano-produto-1.jpeg";
+const mayy20453Review2Image1 = "/media/products/mayy-reviews/ref-20453/ana-paula-perfil.jpg";
+const mayy20453Review2Image2 = "/media/products/mayy-reviews/ref-20453/ana-paula-produto-1.jpeg";
+const mayy20453Review2Image3 = "/media/products/mayy-reviews/ref-20453/ana-paula-produto-2.jpeg";
+const mayy20453Review3Image1 = "/media/products/mayy-reviews/ref-20453/havyla-perfil.jpg";
+const mayy20453Review3Image2 = "/media/products/mayy-reviews/ref-20453/havyla-produto-1.jpeg";
+const jblCharge6Carrossel01 = "/media/products/jbl-charge-6/jbl-charge-6-carrossel-01.webp";
+const jblCharge6Carrossel02 = "/media/products/jbl-charge-6/jbl-charge-6-carrossel-02.webp";
+const jblCharge6Carrossel03 = "/media/products/jbl-charge-6/jbl-charge-6-carrossel-03.webp";
+const jblCharge6Carrossel04 = "/media/products/jbl-charge-6/jbl-charge-6-carrossel-04.webp";
+const jblCharge6Carrossel05 = "/media/products/jbl-charge-6/jbl-charge-6-carrossel-05.webp";
 
 export const referenceProductsPart3: Product[] = [
   {
@@ -18,11 +21,11 @@ export const referenceProductsPart3: Product[] = [
     "title": "Caixa de Som Bluetooth, JBL Charge 6",
     "shortName": "Caixa JBL Charge 6",
     "images": [
-      jblCharge6Carrossel01.url,
-      jblCharge6Carrossel02.url,
-      jblCharge6Carrossel03.url,
-      jblCharge6Carrossel04.url,
-      jblCharge6Carrossel05.url
+      jblCharge6Carrossel01,
+      jblCharge6Carrossel02,
+      jblCharge6Carrossel03,
+      jblCharge6Carrossel04,
+      jblCharge6Carrossel05
     ],
     "price": 47.2,
     "originalPrice": 1049.0,
@@ -38,13 +41,13 @@ export const referenceProductsPart3: Product[] = [
     "variations": [
       {
         "name": "Caixa de Som Bluetooth, JBL Charge 6",
-        "image": jblCharge6Carrossel01.url,
+        "image": jblCharge6Carrossel01,
         "images": [
-          jblCharge6Carrossel01.url,
-          jblCharge6Carrossel02.url,
-          jblCharge6Carrossel03.url,
-          jblCharge6Carrossel04.url,
-          jblCharge6Carrossel05.url
+          jblCharge6Carrossel01,
+          jblCharge6Carrossel02,
+          jblCharge6Carrossel03,
+          jblCharge6Carrossel04,
+          jblCharge6Carrossel05
         ]
       }
     ],
@@ -69,10 +72,10 @@ export const referenceProductsPart3: Product[] = [
         "date": "Há 5 dias",
         "stars": 5,
         "text": "Sobre o som: gostei dos graves e da clareza do áudio. Foi uma excelente compra, e o produto é totalmente original.",
-        "avatar": mayy20453Review1Image1.url,
+        "avatar": mayy20453Review1Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20453Review1Image2.url
+          mayy20453Review1Image2
         ]
       },
       {
@@ -80,11 +83,11 @@ export const referenceProductsPart3: Product[] = [
         "date": "Há 2 semanas",
         "stars": 5,
         "text": "Os materiais têm acabamentos excelentes, e o design tem um tamanho adequado. É um excelente produto, ainda mais para quem gosta de aproveitar a boa qualidade de áudio da JBL.",
-        "avatar": mayy20453Review2Image1.url,
+        "avatar": mayy20453Review2Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20453Review2Image2.url,
-          mayy20453Review2Image3.url
+          mayy20453Review2Image2,
+          mayy20453Review2Image3
         ]
       },
       {
@@ -92,10 +95,10 @@ export const referenceProductsPart3: Product[] = [
         "date": "30/11",
         "stars": 5,
         "text": "Achei o produto ótimo. Gostei da qualidade da caixa de som.",
-        "avatar": mayy20453Review3Image1.url,
+        "avatar": mayy20453Review3Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20453Review3Image2.url
+          mayy20453Review3Image2
         ]
       }
     ],

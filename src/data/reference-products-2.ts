@@ -1,37 +1,40 @@
-import mayy20454Review1Image1 from "@/assets/products/mayy-reviews/ref-20454/fernando-perfil.jpg.asset.json";
-import mayy20454Review1Image2 from "@/assets/products/mayy-reviews/ref-20454/fernando-produto-1.jpeg.asset.json";
-import mayy20454Review1Image3 from "@/assets/products/mayy-reviews/ref-20454/fernando-produto-2.jpeg.asset.json";
-import mayy20454Review2Image1 from "@/assets/products/mayy-reviews/ref-20454/juliana-perfil.jpg.asset.json";
-import mayy20454Review2Image2 from "@/assets/products/mayy-reviews/ref-20454/juliana-produto-1.jpeg.asset.json";
-import mayy20454Review3Image1 from "@/assets/products/mayy-reviews/ref-20454/beatriz-perfil.jpg.asset.json";
-import mayy20454Review3Image2 from "@/assets/products/mayy-reviews/ref-20454/beatriz-produto-1.jpeg.asset.json";
-import mayy20454Review3Image3 from "@/assets/products/mayy-reviews/ref-20454/beatriz-produto-2.jpeg.asset.json";
-import mayy20450Review1Image1 from "@/assets/products/mayy-reviews/ref-20450/elisandra-perfil.jpg.asset.json";
-import mayy20450Review1Image2 from "@/assets/products/mayy-reviews/ref-20450/elisandra-produto-1.jpeg.asset.json";
-import mayy20450Review2Image1 from "@/assets/products/mayy-reviews/ref-20450/diogo-perfil.jpg.asset.json";
-import mayy20450Review2Image2 from "@/assets/products/mayy-reviews/ref-20450/diogo-produto-1.jpeg.asset.json";
-import mayy20450Review2Image3 from "@/assets/products/mayy-reviews/ref-20450/diogo-produto-2.jpeg.asset.json";
-import mayy20450Review3Image1 from "@/assets/products/mayy-reviews/ref-20450/carol-perfil.jpg.asset.json";
-import mayy20450Review3Image2 from "@/assets/products/mayy-reviews/ref-20450/carol-produto-1.jpeg.asset.json";
-import mayy20450Review3Image3 from "@/assets/products/mayy-reviews/ref-20450/carol-produto-2.jpeg.asset.json";
-import mayy20450Review4Image1 from "@/assets/products/mayy-reviews/ref-20450/vitoria-perfil.jpg.asset.json";
-import mayy20450Review4Image2 from "@/assets/products/mayy-reviews/ref-20450/vitoria-produto-1.jpeg.asset.json";
-import bicicletaCarrossel01 from "@/assets/products/bicicleta/bicicleta-carrossel-01.webp.asset.json";
-import bicicletaCarrossel02 from "@/assets/products/bicicleta/bicicleta-carrossel-02.webp.asset.json";
-import bicicletaCarrossel03 from "@/assets/products/bicicleta/bicicleta-carrossel-03.webp.asset.json";
-import bicicletaCarrossel04 from "@/assets/products/bicicleta/bicicleta-carrossel-04.webp.asset.json";
-import bicicletaCarrossel05 from "@/assets/products/bicicleta/bicicleta-carrossel-05.webp.asset.json";
-import bicicletaCarrossel06 from "@/assets/products/bicicleta/bicicleta-carrossel-06.webp.asset.json";
-import bicicletaCarrossel07 from "@/assets/products/bicicleta/bicicleta-carrossel-07.webp.asset.json";
-import bicicletaCarrossel08 from "@/assets/products/bicicleta/bicicleta-carrossel-08.webp.asset.json";
-import bicicletaCarrossel09 from "@/assets/products/bicicleta/bicicleta-carrossel-09.webp.asset.json";
-import caixaJblCarrossel01 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-01.webp.asset.json";
-import caixaJblCarrossel02 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-02.webp.asset.json";
-import caixaJblCarrossel03 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-03.webp.asset.json";
-import caixaJblCarrossel04 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-04.webp.asset.json";
-import caixaJblCarrossel05 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-05.webp.asset.json";
-import caixaJblCarrossel06 from "@/assets/products/caixa-jbl/caixa-jbl-carrossel-06.webp.asset.json";
+
+
 import type { Product } from "./products";
+
+const mayy20454Review1Image1 = "/media/products/mayy-reviews/ref-20454/fernando-perfil.jpg";
+const mayy20454Review1Image2 = "/media/products/mayy-reviews/ref-20454/fernando-produto-1.jpeg";
+const mayy20454Review1Image3 = "/media/products/mayy-reviews/ref-20454/fernando-produto-2.jpeg";
+const mayy20454Review2Image1 = "/media/products/mayy-reviews/ref-20454/juliana-perfil.jpg";
+const mayy20454Review2Image2 = "/media/products/mayy-reviews/ref-20454/juliana-produto-1.jpeg";
+const mayy20454Review3Image1 = "/media/products/mayy-reviews/ref-20454/beatriz-perfil.jpg";
+const mayy20454Review3Image2 = "/media/products/mayy-reviews/ref-20454/beatriz-produto-1.jpeg";
+const mayy20454Review3Image3 = "/media/products/mayy-reviews/ref-20454/beatriz-produto-2.jpeg";
+const mayy20450Review1Image1 = "/media/products/mayy-reviews/ref-20450/elisandra-perfil.jpg";
+const mayy20450Review1Image2 = "/media/products/mayy-reviews/ref-20450/elisandra-produto-1.jpeg";
+const mayy20450Review2Image1 = "/media/products/mayy-reviews/ref-20450/diogo-perfil.jpg";
+const mayy20450Review2Image2 = "/media/products/mayy-reviews/ref-20450/diogo-produto-1.jpeg";
+const mayy20450Review2Image3 = "/media/products/mayy-reviews/ref-20450/diogo-produto-2.jpeg";
+const mayy20450Review3Image1 = "/media/products/mayy-reviews/ref-20450/carol-perfil.jpg";
+const mayy20450Review3Image2 = "/media/products/mayy-reviews/ref-20450/carol-produto-1.jpeg";
+const mayy20450Review3Image3 = "/media/products/mayy-reviews/ref-20450/carol-produto-2.jpeg";
+const mayy20450Review4Image1 = "/media/products/mayy-reviews/ref-20450/vitoria-perfil.jpg";
+const mayy20450Review4Image2 = "/media/products/mayy-reviews/ref-20450/vitoria-produto-1.jpeg";
+const bicicletaCarrossel01 = "/media/products/bicicleta/bicicleta-carrossel-01.webp";
+const bicicletaCarrossel02 = "/media/products/bicicleta/bicicleta-carrossel-02.webp";
+const bicicletaCarrossel03 = "/media/products/bicicleta/bicicleta-carrossel-03.webp";
+const bicicletaCarrossel04 = "/media/products/bicicleta/bicicleta-carrossel-04.webp";
+const bicicletaCarrossel05 = "/media/products/bicicleta/bicicleta-carrossel-05.webp";
+const bicicletaCarrossel06 = "/media/products/bicicleta/bicicleta-carrossel-06.webp";
+const bicicletaCarrossel07 = "/media/products/bicicleta/bicicleta-carrossel-07.webp";
+const bicicletaCarrossel08 = "/media/products/bicicleta/bicicleta-carrossel-08.webp";
+const bicicletaCarrossel09 = "/media/products/bicicleta/bicicleta-carrossel-09.webp";
+const caixaJblCarrossel01 = "/media/products/caixa-jbl/caixa-jbl-carrossel-01.webp";
+const caixaJblCarrossel02 = "/media/products/caixa-jbl/caixa-jbl-carrossel-02.webp";
+const caixaJblCarrossel03 = "/media/products/caixa-jbl/caixa-jbl-carrossel-03.webp";
+const caixaJblCarrossel04 = "/media/products/caixa-jbl/caixa-jbl-carrossel-04.webp";
+const caixaJblCarrossel05 = "/media/products/caixa-jbl/caixa-jbl-carrossel-05.webp";
+const caixaJblCarrossel06 = "/media/products/caixa-jbl/caixa-jbl-carrossel-06.webp";
 
 export const referenceProductsPart2: Product[] = [
   {
@@ -39,15 +42,15 @@ export const referenceProductsPart2: Product[] = [
     "title": "Bicicleta Spinning Ergométrica Para Exercícios Com Monitor Profissional Sport Suporta até 120kg",
     "shortName": "Bicicleta spinning",
     "images": [
-      bicicletaCarrossel01.url,
-      bicicletaCarrossel02.url,
-      bicicletaCarrossel03.url,
-      bicicletaCarrossel04.url,
-      bicicletaCarrossel05.url,
-      bicicletaCarrossel06.url,
-      bicicletaCarrossel07.url,
-      bicicletaCarrossel08.url,
-      bicicletaCarrossel09.url
+      bicicletaCarrossel01,
+      bicicletaCarrossel02,
+      bicicletaCarrossel03,
+      bicicletaCarrossel04,
+      bicicletaCarrossel05,
+      bicicletaCarrossel06,
+      bicicletaCarrossel07,
+      bicicletaCarrossel08,
+      bicicletaCarrossel09
     ],
     "price": 77.9,
     "originalPrice": 625.0,
@@ -63,17 +66,17 @@ export const referenceProductsPart2: Product[] = [
     "variations": [
       {
         "name": "Preta",
-        "image": bicicletaCarrossel01.url,
+        "image": bicicletaCarrossel01,
         "images": [
-          bicicletaCarrossel01.url,
-          bicicletaCarrossel02.url,
-          bicicletaCarrossel03.url,
-          bicicletaCarrossel04.url,
-          bicicletaCarrossel05.url,
-          bicicletaCarrossel06.url,
-          bicicletaCarrossel07.url,
-          bicicletaCarrossel08.url,
-          bicicletaCarrossel09.url
+          bicicletaCarrossel01,
+          bicicletaCarrossel02,
+          bicicletaCarrossel03,
+          bicicletaCarrossel04,
+          bicicletaCarrossel05,
+          bicicletaCarrossel06,
+          bicicletaCarrossel07,
+          bicicletaCarrossel08,
+          bicicletaCarrossel09
         ]
       }
     ],
@@ -98,10 +101,10 @@ export const referenceProductsPart2: Product[] = [
         "date": "",
         "stars": 5,
         "text": "A baik e o máximo goste de tudo nela, bonita, material de ferro durável tamanho na medida pra mim!!\nGostei de tudo nela exatamente tudooo",
-        "avatar": mayy20450Review1Image1.url,
+        "avatar": mayy20450Review1Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20450Review1Image2.url
+          mayy20450Review1Image2
         ]
       },
       {
@@ -109,11 +112,11 @@ export const referenceProductsPart2: Product[] = [
         "date": "",
         "stars": 5,
         "text": "Muito top muito bonita bem resistente fácil de montar com todos parafusos e chave para instalação.\nChegou antes do prazo bem embalado",
-        "avatar": mayy20450Review2Image1.url,
+        "avatar": mayy20450Review2Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20450Review2Image2.url,
-          mayy20450Review2Image3.url
+          mayy20450Review2Image2,
+          mayy20450Review2Image3
         ]
       },
       {
@@ -121,11 +124,11 @@ export const referenceProductsPart2: Product[] = [
         "date": "",
         "stars": 5,
         "text": "Eu amei idêntica ao anúncio o banco me parece que vai encomendar um pouco porém da pra comprar aquela capa em gel e pequena para quem e baixinho da gostei do produto recomendo",
-        "avatar": mayy20450Review3Image1.url,
+        "avatar": mayy20450Review3Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20450Review3Image2.url,
-          mayy20450Review3Image3.url
+          mayy20450Review3Image2,
+          mayy20450Review3Image3
         ]
       },
       {
@@ -133,10 +136,10 @@ export const referenceProductsPart2: Product[] = [
         "date": "",
         "stars": 5,
         "text": "Comprem sem medo, foi a melhor compra que eu fiz, sem sair de casa e ainda frete grátis.\nVale muita pena investir na sua saúde.",
-        "avatar": mayy20450Review4Image1.url,
+        "avatar": mayy20450Review4Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20450Review4Image2.url
+          mayy20450Review4Image2
         ],
         "attributes": [
           "Características: igual do vídeo",
@@ -190,12 +193,12 @@ export const referenceProductsPart2: Product[] = [
     "title": "Caixa De Som Bluetooth Partybox Stage 320 Jbl - Preto",
     "shortName": "Caixa JBL PartyBox Stage 320",
     "images": [
-      caixaJblCarrossel01.url,
-      caixaJblCarrossel02.url,
-      caixaJblCarrossel03.url,
-      caixaJblCarrossel04.url,
-      caixaJblCarrossel05.url,
-      caixaJblCarrossel06.url
+      caixaJblCarrossel01,
+      caixaJblCarrossel02,
+      caixaJblCarrossel03,
+      caixaJblCarrossel04,
+      caixaJblCarrossel05,
+      caixaJblCarrossel06
     ],
     "price": 77.9,
     "originalPrice": 3469.0,
@@ -211,14 +214,14 @@ export const referenceProductsPart2: Product[] = [
     "variations": [
       {
         "name": "Caixa De Som Bluetooth Partybox Stage 320 Jbl - Preto",
-        "image": caixaJblCarrossel01.url,
+        "image": caixaJblCarrossel01,
         "images": [
-          caixaJblCarrossel01.url,
-          caixaJblCarrossel02.url,
-          caixaJblCarrossel03.url,
-          caixaJblCarrossel04.url,
-          caixaJblCarrossel05.url,
-          caixaJblCarrossel06.url
+          caixaJblCarrossel01,
+          caixaJblCarrossel02,
+          caixaJblCarrossel03,
+          caixaJblCarrossel04,
+          caixaJblCarrossel05,
+          caixaJblCarrossel06
         ]
       }
     ],
@@ -243,11 +246,11 @@ export const referenceProductsPart2: Product[] = [
         "date": "Há 6 meses",
         "stars": 5,
         "text": "Som: o volume é muito alto, perfeito para quem curte som alto. O grave é insano e a qualidade de som é impecável. Materiais: o produto é lindo, tem acabamento perfeito e a qualidade da JBL. Recomendo muito.",
-        "avatar": mayy20454Review1Image1.url,
+        "avatar": mayy20454Review1Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20454Review1Image2.url,
-          mayy20454Review1Image3.url
+          mayy20454Review1Image2,
+          mayy20454Review1Image3
         ]
       },
       {
@@ -255,10 +258,10 @@ export const referenceProductsPart2: Product[] = [
         "date": "Há 1 mês",
         "stars": 5,
         "text": "Sobre os materiais da caixa: achei muito bons.",
-        "avatar": mayy20454Review2Image1.url,
+        "avatar": mayy20454Review2Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20454Review2Image2.url
+          mayy20454Review2Image2
         ]
       },
       {
@@ -266,11 +269,11 @@ export const referenceProductsPart2: Product[] = [
         "date": "Há 4 semanas",
         "stars": 5,
         "text": "Os materiais são perfeitos e o som é alto, com graves. Já uso há alguns meses. Realizei meu sonho de comprar minha JBL — e não podia ser qualquer modelo, tinha que ser a PartyBox! Agora quero os microfones, porque gosto de cantar kkkk. O som é perfeito e a duração da bateria é ótima. Chama atenção por onde passa.",
-        "avatar": mayy20454Review3Image1.url,
+        "avatar": mayy20454Review3Image1,
         "avatarColor": "var(--muted-foreground)",
         "photos": [
-          mayy20454Review3Image2.url,
-          mayy20454Review3Image3.url
+          mayy20454Review3Image2,
+          mayy20454Review3Image3
         ]
       }
     ],

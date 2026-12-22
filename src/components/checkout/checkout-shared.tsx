@@ -2,26 +2,13 @@ import { readText } from "@/lib/payment-response";
 
 import {  Link } from "@tanstack/react-router";
 
-
 import { useEffect,   useState, type ReactNode } from "react";
 
 import { currency,  shippingOptions } from "@/data/products";
 
-
-
-
-import pixLogo from "@/assets/pix-logo/pix-simbolo-atual.png.asset.json";
 import { Button } from "@/components/ui/button";
 
-
-
-
-
-
-
-
-
-
+const pixLogo = "/media/pix-logo/pix-simbolo-atual.png";
 
 export type FieldId =
   | "nome"
@@ -308,7 +295,7 @@ export function PixTikTokScreen({
         <div className="mt-5 rounded-lg bg-background p-4 shadow-sm">
           <div className="flex items-center gap-3">
                         <span className="grid h-8 w-auto min-w-9 place-items-center rounded border border-border px-1.5">
-              <img src={pixLogo.url} alt="" aria-hidden="true" className="h-4 w-auto" draggable={false} />
+              <img src={pixLogo} alt="" aria-hidden="true" className="h-4 w-auto" draggable={false} />
             </span>
             <span className="text-[15px] font-medium">Pix</span>
           </div>

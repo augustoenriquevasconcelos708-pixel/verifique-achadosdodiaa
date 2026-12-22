@@ -4,8 +4,7 @@ import { frigobarProduct } from "./frigobar";
 import { tvTclProduct } from "./tv-tcl";
 import { TREADMILL_PRODUCT_ID, treadmillAccessoryBumps } from "./treadmill-accessories";
 import { catalogItemFromProduct, getRegisteredCatalogItem, registeredImportedProducts } from "@/lib/imported-catalog";
-import garantiaEstendidaImg from "@/assets/garantia-estendida-12-meses-selo.png.asset.json";
-import christmasKitImg from "@/assets/arvores-natal/kit-140-enfeites-natal.webp.asset.json";
+
 import review1Photo1 from "@/assets/cooktop/reviews/review-1-1.webp.asset.json";
 import review1Photo2 from "@/assets/cooktop/reviews/review-1-2.webp.asset.json";
 import review1Photo3 from "@/assets/cooktop/reviews/review-1-3.webp.asset.json";
@@ -39,9 +38,7 @@ import reviewVideo7 from "@/assets/cooktop/reviews/review-video-7.mp4.asset.json
 import reviewVideo7Capa from "@/assets/cooktop/reviews/review-video-7-capa.jpg.asset.json";
 import reviewVideo8 from "@/assets/cooktop/reviews/review-video-8.mp4.asset.json";
 import reviewVideo8Capa from "@/assets/cooktop/reviews/review-video-8-capa.jpg.asset.json";
-import cooktopImage1 from "@/assets/cooktop/shopee/photo-1.webp.asset.json";
-import cooktopImage2 from "@/assets/cooktop/shopee/photo-2.webp.asset.json";
-import cooktopImage3 from "@/assets/cooktop/shopee/photo-3.webp.asset.json";
+
 import cooktopImage4 from "@/assets/cooktop/shopee/photo-4.webp.asset.json";
 import cooktopImage5 from "@/assets/cooktop/shopee/photo-5.webp.asset.json";
 import cooktopImage6 from "@/assets/cooktop/shopee/photo-6.webp.asset.json";
@@ -56,6 +53,12 @@ import criador3Video from "@/assets/creators/cooktop/criador-3.mp4.asset.json";
 import criador3Capa from "@/assets/creators/cooktop/criador-3-capa.jpg.asset.json";
 import criador4Video from "@/assets/creators/cooktop/criador-4.mp4.asset.json";
 import criador4Capa from "@/assets/creators/cooktop/criador-4-capa.jpg.asset.json";
+
+const garantiaEstendidaImg = "/media/garantia-estendida-12-meses-selo.png";
+const christmasKitImg = "/media/arvores-natal/kit-140-enfeites-natal.webp";
+const cooktopImage1 = "/media/cooktop/shopee/photo-1.webp";
+const cooktopImage2 = "/media/cooktop/shopee/photo-2.webp";
+const cooktopImage3 = "/media/cooktop/shopee/photo-3.webp";
 
 export interface StoreProduct {
   id: string; title: string; price: number; originalPrice: number; image: string; tag?: string; offLabel?: string; soldLabel: string;
@@ -96,7 +99,7 @@ export const shippingOptions: ShippingOption[] = [
   { id: "0", titulo: "JadLog", preco: 16.92, dias: 2 },
 ];
 
-const cooktopImages = [cooktopImage1.url, cooktopImage2.url, cooktopImage3.url, cooktopImage4.url, cooktopImage5.url, cooktopImage6.url];
+const cooktopImages = [cooktopImage1, cooktopImage2, cooktopImage3, cooktopImage4.url, cooktopImage5.url, cooktopImage6.url];
 
 /** Mídias enviadas da referência Shopee; especificações complementadas pelo fabricante.
  * Preço provisório de referência; o lojista ainda não definiu outro preço.
@@ -113,14 +116,14 @@ export const product: Product = {
   bonusText: "Cozinha prática com Itatiaia",
   rating: 5, ratingCount: 8, soldCount: 0,
   deliveryDate: "em até 7 dias úteis", shippingFee: 6.9, freeShipping: true,
-  variations: [{ name: "Preto · Bivolt 127V/220V", image: cooktopImage1.url, images: cooktopImages }],
+  variations: [{ name: "Preto · Bivolt 127V/220V", image: cooktopImage1, images: cooktopImages }],
   offers: [{ title: "Cupom de frete grátis", description: "Sem gasto mínimo", tone: "mint" }],
   creatorVideos: [
     { name: "Clarinha Indica", video: criador1Video.url, videoMp4: criador1Video.url, avatar: criador1Capa.url, thumb: criador1Capa.url, source: "product" },
     { name: "Achadinhos do TikTok", video: criador2Video.url, videoMp4: criador2Video.url, avatar: criador2Capa.url, thumb: criador2Capa.url, source: "product" },
     { name: "Achadinhos do Momento", video: criador3Video.url, videoMp4: criador3Video.url, avatar: criador3Capa.url, thumb: criador3Capa.url, source: "product" },
     { name: "Cozinha da Gabi", video: criador4Video.url, videoMp4: criador4Video.url, avatar: criador4Capa.url, thumb: criador4Capa.url, source: "product" },
-    { name: "Cooktop Itatiaia Essencial — Detalhes do produto", video: cooktopVideoWebm.url, videoMp4: cooktopVideo.url, avatar: cooktopImage1.url, thumb: cooktopVideoCover.url, source: "manufacturer" },
+    { name: "Cooktop Itatiaia Essencial — Detalhes do produto", video: cooktopVideoWebm.url, videoMp4: cooktopVideo.url, avatar: cooktopImage1, thumb: cooktopVideoCover.url, source: "manufacturer" },
   ],
   reviewsTotal: 8, reviewsAverage: 5, reviewsWithMedia: "8", reviewsBreakdown: [],
   reviewsSourceStoreTotal: 23000,
@@ -212,7 +215,7 @@ export const orderBumps: OrderBump[] = [
     description: "Quebrou? A gente troca ou conserta grátis por 12 meses + cobertura contra danos.",
     price: 12.9,
     originalPrice: 12.9,
-    image: garantiaEstendidaImg.url,
+    image: garantiaEstendidaImg,
     kind: "warranty",
   },
   ...bestSellingBumpProducts.slice(0, 1).flatMap((productId) => {
@@ -256,7 +259,7 @@ export const orderBumps: OrderBump[] = [
     title: "Kit 140 Enfeites Pendentes Árvore Natal Bolinha Pisca Oferta",
     price: 29.9,
     originalPrice: 29.9,
-    image: christmasKitImg.url,
+    image: christmasKitImg,
     onlyForProductId: "ref-20457",
   },
   ...treadmillAccessoryBumps,
