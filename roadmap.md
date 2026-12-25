@@ -43,3 +43,5 @@
 
 - [x] TrexPay adicionada ao painel (token + secret, teste de conexão, aviso de pagamento e consulta antes de aprovar); tela conferida no navegador e serviço real respondendo às chamadas, com 9 testes.
 - [ ] TrexPay: aguarda o lojista salvar o token e o secret reais no painel para confirmar um Pix de verdade (emissão, aviso e aprovação).
+
+- [x] TrexPay: a resposta real traz o Pix na raiz (sem `data`) e o mínimo é R$ 2,00; leitura corrigida e conferida com a resposta real. Falta o lojista pagar um Pix de teste para confirmar a aprovação automática.

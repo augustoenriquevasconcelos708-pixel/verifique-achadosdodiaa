@@ -46,6 +46,8 @@ it("TrexPay cobra em reais, com token e secret no corpo e aviso com código por 
 it("TrexPay recusa pedido abaixo de R$ 1,00 e total divergente", () => {
   expect(() => trexpayPayload({ ...input, amount: 0.5, items: [{ ...input.items[0]!, price: 0.5 }] })).toThrow("Valor do pedido inválido.");
   expect(() => trexpayPayload({ ...input, amount: 100 })).toThrow("Valor do pedido inválido.");
+  // A TrexPay recusa depósitos abaixo de R$ 2,00.
+  expect(() => trexpayPayload({ ...input, amount: 1.5, items: [{ ...input.items[0]!, price: 1.5 }] })).toThrow("Valor do pedido inválido.");
 });
 it("TrexPay trata recusa como erro sem código Pix", async () => {
   await withFetch(async () => Response.json({ success: false, error: { code: "INVALID_AMOUNT", message: "O valor deve ser maior que zero" } }, { status: 400 }), async () => {
@@ -93,4 +95,11 @@ it("aviso TrexPay de pedido desconhecido não faz nada", async () => {
   const fx = effects({ paid: true, status: "paid", amount: 89.9 });
   expect((await handleTrexpayWebhook(notice(paidBody), orders(null), fx)).status).toBe(200);
   expect(fx.calls).toEqual([]);
+});
+
+it("lê o Pix quando a TrexPay devolve os campos na raiz da resposta", async () => {
+  await withFetch(async () => Response.json({ idTransaction: "trx-833867", qrcode: "000201fixture", qr_code_image_url: "https://example.com/qr.png" }), async () => {
+    const charge = await createTrexpayCharge(creds, input);
+    expect(charge).toMatchObject({ chargeId: "trx-833867", qrcode: "000201fixture", expiresAt: null });
+  });
 });

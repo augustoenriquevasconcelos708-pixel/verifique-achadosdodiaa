@@ -6,7 +6,7 @@ import { PixProviderRequestError, PixProviderResponseError, randomToken, type Pr
 /**
  * TrexPay (Pix). Docs: https://app.trexpay.com.br/documentacao e /llm.txt
  * - Autenticação: `token` e `secret` no corpo JSON de cada chamada (sempre POST).
- * - Valores em reais com ponto decimal (100.00), mínimo 1.00.
+ * - Valores em reais com ponto decimal (100.00), mínimo 2.00 (a documentação diz 1.00).
  * - POST /api/wallet/deposit/payment cria o Pix; POST /api/status devolve só o status.
  * - Aviso: token aleatório por pedido no endereço de postback ou assinatura HMAC; o
  *   pagamento só é confirmado depois de consultar o status na própria TrexPay.
@@ -32,6 +32,8 @@ export async function getTrexpayCredentials(client: AdminClient) {
 }
 
 const digits = (value: string | undefined) => (value ?? "").replace(/\D/g, "");
+/** A TrexPay recusa depósitos abaixo de R$ 2,00. */
+const TREXPAY_MIN_CENTS = 200;
 const cents = (value: number) => Math.round(value * 100);
 /** A documentação mostra o documento com máscara (123.456.789-00). */
 function maskedDocument(raw: string) {
@@ -55,7 +57,7 @@ export function trexpayPayload(input: TrexpayInput) {
   const phone = digits(c["telefone"]);
   if (phone.length < 10) throw new Error("Informe um telefone com DDD para gerar o Pix.");
   const total = input.items.reduce((sum, item) => sum + cents(item.price) * Math.max(1, Math.round(item.quantity)), 0) + cents(input.shippingFee ?? 0);
-  if (total !== cents(input.amount) || total < 100) throw new Error("Valor do pedido inválido.");
+  if (total !== cents(input.amount) || total < TREXPAY_MIN_CENTS) throw new Error("Valor do pedido inválido.");
   return {
     amount: total / 100,
     debtor_name: name.slice(0, 160),
@@ -102,8 +104,10 @@ export async function createTrexpayCharge(creds: TrexpayCredentials, input: Trex
   const token = randomToken(); callback.searchParams.set("t", token);
   // Uma única chamada: a TrexPay não tem chave de idempotência, então nunca repetir este POST.
   const raw = await call("/api/wallet/deposit/payment", { token: creds.token, secret: creds.secret, postback: callback.toString(), ...payload });
-  if (raw["success"] === false) throw new PixProviderRequestError(422, failureCategory(raw["error"], 422));
-  const data = readRecord(raw["data"]);
+  if (raw["success"] === false || readText(raw["status"]).toLowerCase() === "error") throw new PixProviderRequestError(422, failureCategory(raw["error"] ?? raw["message"], 422));
+  // A TrexPay real devolve os campos na raiz; a documentação mostra dentro de `data`. Aceitar os dois.
+  const nested = readRecord(raw["data"]);
+  const data = Object.keys(nested).length > 0 ? nested : raw;
   const id = readText(data["idTransaction"]).trim();
   const code = readText(data["qrcode"]).trim();
   if (!TREXPAY_ID.test(id) || !code.startsWith("000201")) throw new PixProviderResponseError("missing_pix");
