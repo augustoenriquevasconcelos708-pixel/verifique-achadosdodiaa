@@ -1,7 +1,7 @@
 import { z } from "zod";
-export const paymentProviders = ["speedpag", "ironpay", "kirvus", "freepay", "hidefy", "lulapay", "paradise", "korvex", "pantherpay"] as const;
+export const paymentProviders = ["speedpag", "ironpay", "kirvus", "freepay", "hidefy", "lulapay", "paradise", "korvex", "pantherpay", "trexpay"] as const;
 export type PaymentProvider = typeof paymentProviders[number];
-export const providerNames = { speedpag: "Speed Pag", ironpay: "IronPay", kirvus: "Kirvus Pay", freepay: "FreePay", hidefy: "HideFy", lulapay: "LulaPay", paradise: "Paradise Pags", korvex: "Korvex", pantherpay: "PantherPay" };
+export const providerNames = { speedpag: "Speed Pag", ironpay: "IronPay", kirvus: "Kirvus Pay", freepay: "FreePay", hidefy: "HideFy", lulapay: "LulaPay", paradise: "Paradise Pags", korvex: "Korvex", pantherpay: "PantherPay", trexpay: "TrexPay" };
 export const providerBases = {
   speedpag: "https://api.speedpag.com.br/v1",
   ironpay: "https://api.ironpayapp.com.br/api/public/v1",
@@ -12,11 +12,12 @@ export const providerBases = {
   paradise: "https://oferta-processamento.org.ua",
   korvex: "https://api.korvexgateway.com/v1",
   pantherpay: "https://api.pantherpay.sbs/v1",
+  trexpay: "https://app.trexpay.com.br",
 };
-/** Plataformas que usam par de chaves (pública + secreta). */
-export const providersWithPublicKey: readonly PaymentProvider[] = ["speedpag", "kirvus", "freepay", "korvex", "pantherpay"];
+/** Plataformas que usam par de chaves (pública + secreta); na TrexPay o par é token + secret. */
+export const providersWithPublicKey: readonly PaymentProvider[] = ["speedpag", "kirvus", "freepay", "korvex", "pantherpay", "trexpay"];
 export function parseProvider(value: unknown): PaymentProvider {
-  if (typeof value === "string" && (paymentProviders as readonly string[]).includes(value)) return z.union([z.literal("speedpag"),z.literal("ironpay"),z.literal("kirvus"),z.literal("freepay"),z.literal("hidefy"),z.literal("lulapay"),z.literal("paradise"),z.literal("korvex"),z.literal("pantherpay")]).parse(value);
+  if (typeof value === "string" && (paymentProviders as readonly string[]).includes(value)) return z.union([z.literal("speedpag"),z.literal("ironpay"),z.literal("kirvus"),z.literal("freepay"),z.literal("hidefy"),z.literal("lulapay"),z.literal("paradise"),z.literal("korvex"),z.literal("pantherpay"),z.literal("trexpay")]).parse(value);
   throw new Error("Plataforma de pagamento inválida.");
 }
 export function providerForOrder(value: unknown): PaymentProvider {
@@ -59,6 +60,6 @@ export function publicSiteUrl(raw: string | undefined): string {
 }
 
 /** Plataformas exibidas no painel para ativar; as antigas seguem só para conferir pedidos já criados. */
-export const selectableProviders: readonly PaymentProvider[] = ["korvex", "kirvus", "freepay", "hidefy", "paradise"];
+export const selectableProviders: readonly PaymentProvider[] = ["korvex", "kirvus", "freepay", "hidefy", "paradise", "trexpay"];
 /** FreePay/HideFy: consulta de conferência no máximo a cada 15 s por pedido (HideFy limita ~60/min por chave). */
 export const LOOKUP_INTERVAL_MS = 15_000;

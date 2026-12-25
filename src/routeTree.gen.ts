@@ -54,6 +54,7 @@ import { Route as ApiPublicWebhooksLulapayRouteImport } from './routes/api/publi
 import { Route as ApiPublicWebhooksPantherpayRouteImport } from './routes/api/public/webhooks/pantherpay'
 import { Route as ApiPublicWebhooksParadiseRouteImport } from './routes/api/public/webhooks/paradise'
 import { Route as ApiPublicWebhooksSpeedpagRouteImport } from './routes/api/public/webhooks/speedpag'
+import { Route as ApiPublicWebhooksTrexpayRouteImport } from './routes/api/public/webhooks/trexpay'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ApiPublicEmailClickTokenRouteImport } from './routes/api/public/email/click.$token'
 import { Route as ApiPublicEmailOpenTokenRouteImport } from './routes/api/public/email/open.$token'
@@ -295,6 +296,12 @@ const ApiPublicWebhooksSpeedpagRoute =
     path: '/api/public/webhooks/speedpag',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicWebhooksTrexpayRoute =
+  ApiPublicWebhooksTrexpayRouteImport.update({
+    id: '/api/public/webhooks/trexpay',
+    path: '/api/public/webhooks/trexpay',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -358,6 +365,7 @@ export interface FileRoutesByFullPath {
   '/api/public/webhooks/pantherpay': typeof ApiPublicWebhooksPantherpayRoute
   '/api/public/webhooks/paradise': typeof ApiPublicWebhooksParadiseRoute
   '/api/public/webhooks/speedpag': typeof ApiPublicWebhooksSpeedpagRoute
+  '/api/public/webhooks/trexpay': typeof ApiPublicWebhooksTrexpayRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/email/click/$token': typeof ApiPublicEmailClickTokenRoute
   '/api/public/email/open/$token': typeof ApiPublicEmailOpenTokenRoute
@@ -406,6 +414,7 @@ export interface FileRoutesByTo {
   '/api/public/webhooks/pantherpay': typeof ApiPublicWebhooksPantherpayRoute
   '/api/public/webhooks/paradise': typeof ApiPublicWebhooksParadiseRoute
   '/api/public/webhooks/speedpag': typeof ApiPublicWebhooksSpeedpagRoute
+  '/api/public/webhooks/trexpay': typeof ApiPublicWebhooksTrexpayRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/email/click/$token': typeof ApiPublicEmailClickTokenRoute
   '/api/public/email/open/$token': typeof ApiPublicEmailOpenTokenRoute
@@ -457,6 +466,7 @@ export interface FileRoutesById {
   '/api/public/webhooks/pantherpay': typeof ApiPublicWebhooksPantherpayRoute
   '/api/public/webhooks/paradise': typeof ApiPublicWebhooksParadiseRoute
   '/api/public/webhooks/speedpag': typeof ApiPublicWebhooksSpeedpagRoute
+  '/api/public/webhooks/trexpay': typeof ApiPublicWebhooksTrexpayRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/email/click/$token': typeof ApiPublicEmailClickTokenRoute
   '/api/public/email/open/$token': typeof ApiPublicEmailOpenTokenRoute
@@ -508,6 +518,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/pantherpay'
     | '/api/public/webhooks/paradise'
     | '/api/public/webhooks/speedpag'
+    | '/api/public/webhooks/trexpay'
     | '/lovable/email/transactional/preview'
     | '/api/public/email/click/$token'
     | '/api/public/email/open/$token'
@@ -556,6 +567,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/pantherpay'
     | '/api/public/webhooks/paradise'
     | '/api/public/webhooks/speedpag'
+    | '/api/public/webhooks/trexpay'
     | '/lovable/email/transactional/preview'
     | '/api/public/email/click/$token'
     | '/api/public/email/open/$token'
@@ -606,6 +618,7 @@ export interface FileRouteTypes {
     | '/api/public/webhooks/pantherpay'
     | '/api/public/webhooks/paradise'
     | '/api/public/webhooks/speedpag'
+    | '/api/public/webhooks/trexpay'
     | '/lovable/email/transactional/preview'
     | '/api/public/email/click/$token'
     | '/api/public/email/open/$token'
@@ -650,6 +663,7 @@ export interface RootRouteChildren {
   ApiPublicWebhooksPantherpayRoute: typeof ApiPublicWebhooksPantherpayRoute
   ApiPublicWebhooksParadiseRoute: typeof ApiPublicWebhooksParadiseRoute
   ApiPublicWebhooksSpeedpagRoute: typeof ApiPublicWebhooksSpeedpagRoute
+  ApiPublicWebhooksTrexpayRoute: typeof ApiPublicWebhooksTrexpayRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiPublicEmailClickTokenRoute: typeof ApiPublicEmailClickTokenRoute
   ApiPublicEmailOpenTokenRoute: typeof ApiPublicEmailOpenTokenRoute
@@ -972,6 +986,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhooksSpeedpagRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/webhooks/trexpay': {
+      id: '/api/public/webhooks/trexpay'
+      path: '/api/public/webhooks/trexpay'
+      fullPath: '/api/public/webhooks/trexpay'
+      preLoaderRoute: typeof ApiPublicWebhooksTrexpayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -1067,6 +1088,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicWebhooksPantherpayRoute: ApiPublicWebhooksPantherpayRoute,
   ApiPublicWebhooksParadiseRoute: ApiPublicWebhooksParadiseRoute,
   ApiPublicWebhooksSpeedpagRoute: ApiPublicWebhooksSpeedpagRoute,
+  ApiPublicWebhooksTrexpayRoute: ApiPublicWebhooksTrexpayRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiPublicEmailClickTokenRoute: ApiPublicEmailClickTokenRoute,
   ApiPublicEmailOpenTokenRoute: ApiPublicEmailOpenTokenRoute,

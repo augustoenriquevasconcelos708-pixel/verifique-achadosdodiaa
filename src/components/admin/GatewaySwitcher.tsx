@@ -16,7 +16,7 @@ export function GatewaySwitcher() {
     queryFn: async () => {
       const rows = await Promise.all(paymentProviders.map((p) => read({ data: { provider: p } })));
       return {
-        active: z.union([z.null(),z.literal("speedpag"),z.literal("ironpay"),z.literal("kirvus"),z.literal("freepay"),z.literal("hidefy"),z.literal("lulapay"),z.literal("paradise"),z.literal("korvex"),z.literal("pantherpay")]).parse(rows[0]?.activeProvider),
+        active: z.union([z.null(),z.literal("speedpag"),z.literal("ironpay"),z.literal("kirvus"),z.literal("freepay"),z.literal("hidefy"),z.literal("lulapay"),z.literal("paradise"),z.literal("korvex"),z.literal("pantherpay"),z.literal("trexpay")]).parse(rows[0]?.activeProvider),
         ready: z.record(z.enum(paymentProviders), z.boolean()).parse(Object.fromEntries(paymentProviders.map((p, i) => [p, Boolean(rows[i]?.configured && rows[i]?.hasSecret)]))),
       };
     },

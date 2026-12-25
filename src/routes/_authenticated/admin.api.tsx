@@ -79,10 +79,10 @@ function PaymentSettings() {
       </div>
       {config.error && <p role="alert" className="text-destructive">Não foi possível carregar as configurações.</p>}
       {config.isPending ? <p role="status" className="text-sm text-muted-foreground">Carregando configuração...</p> : config.data && <form className="grid gap-4 sm:grid-cols-2" onSubmit={e => { e.preventDefault(); save.mutate(); }}>
-        {providersWithPublicKey.includes(provider) && <label className="text-sm font-medium sm:col-span-2">Chave pública (public key)
+        {providersWithPublicKey.includes(provider) && <label className="text-sm font-medium sm:col-span-2">{provider === "trexpay" ? "Token da API TrexPay" : "Chave pública (public key)"}
           <input className={field} value={publicKey} onChange={e => setPublicKey(e.target.value)} maxLength={500} autoComplete="off" />
         </label>}
-        <label className="text-sm font-medium sm:col-span-2">{provider === "ironpay" ? "Token da API IronPay" : provider === "lulapay" ? "Token da API LulaPay (gwk_...)" : provider === "paradise" ? "Chave secreta Paradise (paradise_...)" : "Chave secreta (secret key)"}
+        <label className="text-sm font-medium sm:col-span-2">{provider === "ironpay" ? "Token da API IronPay" : provider === "lulapay" ? "Token da API LulaPay (gwk_...)" : provider === "paradise" ? "Chave secreta Paradise (paradise_...)" : provider === "trexpay" ? "Secret da API TrexPay" : "Chave secreta (secret key)"}
           <input className={field} value={secret} onChange={e => setSecret(e.target.value)} type="password" maxLength={500} autoComplete="new-password"
             placeholder={config.data?.hasSecret ? "Credencial salva — deixe em branco para manter" : "Informe a credencial"}/>
         </label>
@@ -103,6 +103,7 @@ function PaymentSettings() {
           <p className="mt-2 text-sm text-muted-foreground">E-mail obrigatório. CPF/CNPJ opcional; a emissão depende da aceitação da IronPay.</p>
         </div>}
         {provider === "pantherpay" && <p className="text-sm text-muted-foreground sm:col-span-2">Na PantherPay, abra Integrações e copie a chave pública e a chave secreta. Cada Pix leva automaticamente um endereço de aviso protegido; a loja confere o pagamento diretamente na PantherPay antes de aprovar o pedido.</p>}
+        {provider === "trexpay" && <p className="text-sm text-muted-foreground sm:col-span-2">No painel da TrexPay, abra Suas credenciais e copie o token e o secret. Cada Pix já leva automaticamente o endereço de aviso abaixo com um código de segurança por pedido; não precisa cadastrar nada no painel da TrexPay. A loja confere o pagamento diretamente na TrexPay antes de aprovar o pedido.</p>}
         {provider === "korvex" && <p className="text-sm text-muted-foreground sm:col-span-2">No painel da Korvex, abra Integrações → API → Gerar credencial e copie a chave pública (pk_live_…) e a chave secreta. A confirmação do pagamento chega pelo aviso abaixo; use o endereço do site publicado.</p>}
         {provider === "kirvus" && <p className="text-sm text-muted-foreground sm:col-span-2">Copie a chave pública e a chave secreta em Kirvus Pay → Painel → Gateway. A confirmação do pagamento chega pelo aviso abaixo; use o endereço do site publicado.</p>}
         {provider === "freepay" && <p className="text-sm text-muted-foreground sm:col-span-2">Copie a chave pública e a chave secreta em FreePay → Credenciais API. O aviso de pagamento é enviado sozinho em cada Pix, com um código de segurança por pedido; não precisa cadastrar nada no painel da FreePay.</p>}

@@ -7,6 +7,7 @@ import { freepayCredentialsFromRow, getFreepayCredentials, createFreepayCharge, 
 import { lulapayCredentialsFromRow, getLulapayCredentials, createLulapayCharge, findLulapayCharge, lulapayPayload } from "./lulapay.server";
 import { paradiseCredentialsFromRow, getParadiseCredentials, createParadiseCharge, findParadiseCharge, paradisePayload } from "./paradise.server";
 import { pantherpayCredentialsFromRow, getPantherpayCredentials, createPantherpayCharge, findPantherpayCharge, pantherpayPayload } from "./pantherpay.server";
+import { trexpayCredentialsFromRow, getTrexpayCredentials, createTrexpayCharge, findTrexpayOrderCharge, trexpayPayload } from "./trexpay.server";
 import { ironpayPayload } from "./ironpay-payload";
 import { GATEWAY_ITEM_NAME } from "./gateway-identity";
 import type { PixChargeInput } from "./speedpag.server";
@@ -43,6 +44,14 @@ export async function getPaymentGateway(client: AdminClient, orderProvider?: unk
       validate: (input: GatewayInput) => { pantherpayPayload({ ...customerInput(input), externalRef: "validation" }); },
       create: (input: GatewayInput): Promise<GatewayCharge> => createPantherpayCharge(creds, customerInput(input)),
       find: (id: string) => findPantherpayCharge(creds, id) };
+  }
+  if (provider === "trexpay") {
+    const creds = isOrder ? await getTrexpayCredentials(client) : trexpayCredentialsFromRow(activeRow);
+    if (!creds) return null;
+    return { provider, webhookUrl: creds.webhookUrl,
+      validate: (input: GatewayInput) => { trexpayPayload({ ...customerInput(input), externalRef: "validation" }); },
+      create: (input: GatewayInput): Promise<GatewayCharge> => createTrexpayCharge(creds, customerInput(input)),
+      find: (id: string) => findTrexpayOrderCharge(client, creds, id) };
   }
   if (provider === "kirvus") {
     const creds = isOrder ? await getKirvusCredentials(client, false) : kirvusCredentialsFromRow(activeRow);

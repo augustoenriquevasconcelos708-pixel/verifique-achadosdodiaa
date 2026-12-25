@@ -39,8 +39,8 @@ export const savePaymentSettings = createServerFn({ method: "POST" }).middleware
       .order("created_at", { ascending: false }).limit(1).maybeSingle();
     if (readError) throw new Error("Não foi possível conferir as credenciais salvas. Nenhuma alteração foi feita.");
     const secret = data.secret.trim() || existing?.secret_key || (data.provider === "ironpay" ? process.env['IRONPAY_API_TOKEN'] : data.provider === "kirvus" ? process.env['KIRVUS_SECRET_KEY'] : data.provider === "lulapay" ? process.env['LULAPAY_SECRET_KEY'] : data.provider === "paradise" ? process.env['PARADISE_SECRET_KEY'] : undefined);
-    if (!secret) throw new Error(data.provider === "ironpay" ? "Informe o token da IronPay." : `Informe a chave secreta da ${providerNames[data.provider]}.`);
-    if (providersWithPublicKey.includes(data.provider) && !data.publicKey.trim()) throw new Error(`Informe a chave pública da ${providerNames[data.provider]}.`);
+    if (!secret) throw new Error(data.provider === "ironpay" ? "Informe o token da IronPay." : data.provider === "trexpay" ? "Informe o secret da TrexPay." : `Informe a chave secreta da ${providerNames[data.provider]}.`);
+    if (providersWithPublicKey.includes(data.provider) && !data.publicKey.trim()) throw new Error(data.provider === "trexpay" ? "Informe o token da TrexPay." : `Informe a chave pública da ${providerNames[data.provider]}.`);
     const webhookSecret = data.webhookSecret?.trim() || readText(readRecord(existing?.provider_config)["webhook_secret"]);
     if (data.provider === "hidefy" && !webhookSecret) throw new Error("Informe o segredo do webhook da HideFy (começa com whsec_).");
     const row = { provider: data.provider, name: providerNames[data.provider], api_url: providerBases[data.provider],
@@ -87,6 +87,12 @@ export const testPaymentProvider = createServerFn({ method: "POST" }).middleware
         const creds = await getPantherpayCredentials(supabaseAdmin);
         if (!creds) return { ok: false, mensagem: "Salve as duas chaves PantherPay antes de testar." };
         return await testPantherpayConnection(creds);
+      }
+      if (data.provider === "trexpay") {
+        const { getTrexpayCredentials, testTrexpayConnection } = await import("./trexpay.server");
+        const creds = await getTrexpayCredentials(supabaseAdmin);
+        if (!creds) return { ok: false, mensagem: "Salve o token e o secret da TrexPay antes de testar." };
+        return await testTrexpayConnection(creds);
       }
       if (data.provider === "korvex") {
         const { getKirvusCredentials, testKirvusConnection } = await import("./kirvus.server");

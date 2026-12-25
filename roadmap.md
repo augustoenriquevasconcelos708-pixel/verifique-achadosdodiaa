@@ -40,3 +40,6 @@
 
 - [x] QR code do Pix exibido na tela "Código do pagamento"; conferido com pedido simulado e lido de volta com o mesmo código.
 - [x] Fotos dos produtos em moldura única (quadrada, fundo branco, foto inteira) na loja, produto, carrinho e checkout; loja conferida no navegador.
+
+- [x] TrexPay adicionada ao painel (token + secret, teste de conexão, aviso de pagamento e consulta antes de aprovar); tela conferida no navegador e serviço real respondendo às chamadas, com 9 testes.
+- [ ] TrexPay: aguarda o lojista salvar o token e o secret reais no painel para confirmar um Pix de verdade (emissão, aviso e aprovação).

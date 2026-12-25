@@ -9,7 +9,7 @@ describe("admin gateway options", () => {
     expect(selectableProviders).not.toContain("pantherpay");
   });
   it("keeps the other gateways available", () => {
-    expect(selectableProviders).toEqual(["korvex", "kirvus", "freepay", "hidefy", "paradise"]);
+    expect(selectableProviders).toEqual(["korvex", "kirvus", "freepay", "hidefy", "paradise", "trexpay"]);
   });
   it("preserves provider lookup for existing orders", () => {
     expect(providerForOrder("lulapay")).toBe("lulapay");
